@@ -40,16 +40,18 @@ static void initPanel() {
         if (op.wait_ms)
             delay(op.wait_ms);
     }
-    const uint8_t rot = Board::rotation_register;
+    const uint8_t rot = Board::rotation_registers[pet_rotation()];
     beginBus();
     command(0x36, &rot, 1);
     endBus();
 }
 static void drawFrame(uint32_t now) {
     auto pixels = pet_draw(now);
-    const uint8_t col[] = {0, 0, (WIDTH - 1) >> 8, (WIDTH - 1) & 255};
-    const uint8_t row[] = {0, Board::row_offset, (HEIGHT - 1 + Board::row_offset) >> 8,
-                           (HEIGHT - 1 + Board::row_offset) & 255};
+    const bool landscape = pet_width() > pet_height();
+    const int x = landscape ? 0 : Board::panel_offset, y = landscape ? Board::panel_offset : 0;
+    const int last_x = x + pet_width() - 1, last_y = y + pet_height() - 1;
+    const uint8_t col[] = {0, (uint8_t)x, (uint8_t)(last_x >> 8), (uint8_t)last_x};
+    const uint8_t row[] = {0, (uint8_t)y, (uint8_t)(last_y >> 8), (uint8_t)last_y};
     beginBus();
     command(0x2a, col, 4);
     command(0x2b, row, 4);
@@ -70,12 +72,11 @@ static void readTouch(uint32_t now) {
     for (auto &v : b)
         v = Wire.read();
     if (b[1]) {
-        // Rotation 1 from the vendor's touch driver: X=raw Y, Y=raw X.
-        int nx = ((b[4] & 15) << 8) | b[5], ny = ((b[2] & 15) << 8) | b[3];
-        if (nx >= WIDTH || ny >= HEIGHT)
+        const int mapped = pet_map_touch(((b[2] & 15) << 8) | b[3], ((b[4] & 15) << 8) | b[5]);
+        if (mapped < 0)
             return;
-        x = nx;
-        y = ny;
+        x = mapped & 0xffff;
+        y = mapped >> 16;
     }
     pet_contact(b[1] != 0, x, y, now);
 }

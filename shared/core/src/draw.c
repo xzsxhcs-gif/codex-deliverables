@@ -3,6 +3,7 @@
 #include "labels.h"
 #include "font.inc"
 static uint16_t pixels[WIDTH * HEIGHT];
+static int width, height, face_top, eye_spacing;
 typedef struct {
     int left, right, tilt, bend, gaze, mouth, opening, skew;
 } Pose;
@@ -25,11 +26,11 @@ static uint16_t light(int level) {
                mix(211, 107, red) * level / 255);
 }
 static void span(int x, int y, int w, uint16_t c) {
-    if (y < 0 || y >= HEIGHT)
+    if (y < 0 || y >= height)
         return;
-    int end = min_i(WIDTH, x + w);
+    int end = min_i(width, x + w);
     for (int i = max_i(0, x); i < end; i++)
-        pixels[y * WIDTH + i] = c;
+        pixels[y * width + i] = c;
 }
 static void rect(int x, int y, int w, int h, uint16_t c) {
     for (int j = 0; j < h; j++)
@@ -155,65 +156,77 @@ static void mouth(int cy) {
         int curve = (half * half - x * x) * current.mouth / (half * half);
         int y = cy + curve + current.skew * x / half;
         int thick = 2 + opening * (half * half - x * x) / (half * half);
-        rect(160 + x, y - thick, 1, 2 * thick + 1, light(222));
+        rect(width / 2 + x, y - thick, 1, 2 * thick + 1, light(222));
     }
 }
 static void effects(int f, uint32_t now) {
     int phase = now % FX_MS;
     if (f == SAD || f == HOT) {
-        int x = f == SAD ? 98 : 250, y = 67 + phase * 34 / FX_MS;
+        int x = width / 2 + (f == SAD ? -eye_spacing - 11 : eye_spacing + 25);
+        int y = face_top + 67 + phase * 34 / FX_MS;
         stroke(x, y - 5, x - 2, y, 1, light(125));
         dot(x - 2, y + 1, 3, light(185));
     } else if (f == SLEEP) {
-        int y = 40 - phase * 13 / FX_MS;
-        text_at(232, y, "z", 118);
-        text_at(242, y - 10, "Z", 85);
+        int y = face_top + 40 - phase * 13 / FX_MS;
+        text_at(width / 2 + eye_spacing + 14, y, "z", 118);
+        text_at(width / 2 + eye_spacing + 24, y - 10, "Z", 85);
     } else if (f == PARTY) {
         const uint16_t colors[] = {0x6ff5, 0xff28, 0x9c1f, 0xfc58};
         for (int i = 0; i < 20; i++) {
-            int y = (now / (6 + i % 4) + i * 37) % 114;
-            int x = (i * 83 + wave(now + i * 213, 1500, 6)) % WIDTH;
+            int y = (now / (6 + i % 4) + i * 37) % (height - 64);
+            int x = (i * 83 + wave(now + i * 213, 1500, 6)) % width;
             stroke(x, y, x + ((i % 3) - 1) * 2, y + 3, 1, colors[i % 4]);
         }
     } else if (f == CONNECT) {
         for (int i = 0; i < 3; i++)
-            dot(148 + i * 12, 109, phase * 3 / FX_MS == i ? 3 : 2, light(150));
+            dot(width / 2 - 12 + i * 12, face_top + 109, phase * 3 / FX_MS == i ? 3 : 2,
+                light(150));
     }
 }
 static void footer(void) {
-    int src = pet_source(), pg = pet_page(), y = 140;
-    rect(17, 130, 286, 1, light(41));
+    int src = pet_source(), pg = pet_page();
+    const int portrait = width < height, margin = portrait ? 10 : 17;
+    const int top = height - (portrait ? 69 : 42), y = top + 10;
+    rect(margin, top, width - 2 * margin, 1, light(41));
     if (pg == 2) {
         const char *names[] = {"CPU", "GPU", "RAM", "VRAM"};
+        int columns = portrait ? 2 : 4;
         for (int i = 0; i < 4; i++) {
-            int x = 17 + i * 72;
-            x = text_at(x, y, names[i], 145);
-            numeric(x + 3, y, pet_metric(i), 220);
+            int x = margin + (i % columns) * (width - 2 * margin) / columns;
+            int row = y + (i / columns) * 23;
+            x = text_at(x, row, names[i], 145);
+            numeric(x + 3, row, pet_metric(i), 220);
         }
     } else {
-        int x = 17;
+        int x = margin;
         if (src >= 0)
-            x = text_at(x, y, src == CODEX ? "Codex" : "ComfyUI", 165) + 8;
+            x = text_at(x, y, src == CODEX ? "Codex" : "ComfyUI", 165) + 7;
         x = text_at(x, y,
                     src >= 0 ? states[pet_status()] : (pg == 1 ? QUEUE_LABEL : faces[pet_face()]),
                     240);
+        int next_y = y + (portrait ? 23 : 0);
         if (pg == 1) {
             if (src >= 0)
-                x = text_at(x + 8, y, QUEUE_LABEL, 130);
-            numeric(x + 5, y, pet_queue(), 200);
+                x = text_at(portrait ? margin : x + 8, next_y, QUEUE_LABEL, 135);
+            numeric(x + 4, src < 0 ? y : next_y, pet_queue(), 200);
         } else if (src < 0)
-            text_at(x + 10, y, pet_online() ? LINKED : STANDALONE, 123);
+            text_at(portrait ? margin : x + 10, next_y, pet_online() ? LINKED : STANDALONE, 138);
         else if (pet_progress() >= 0) {
-            int end = numeric(244, y, pet_progress(), 232);
-            text_at(end, y, "%", 190);
-            rect(18, 164, 284, 2, light(38));
-            rect(18, 164, 284 * pet_progress() / 100, 2, light(200));
+            int end = numeric(portrait ? margin : width - 76, next_y, pet_progress(), 232);
+            text_at(end, next_y, "%", 190);
+            int bar = width - 2 * margin;
+            rect(margin, height - 8, bar, 2, light(38));
+            rect(margin, height - 8, bar * pet_progress() / 100, 2, light(200));
         }
     }
     for (int i = 0; i < 3; i++)
-        rect(277 + i * 9, 118, i == pg ? 7 : 3, 2, light(i == pg ? 182 : 54));
+        rect(width - 43 + i * 9, top - 12, i == pg ? 7 : 3, 2, light(i == pg ? 182 : 54));
 }
 uint16_t *pet_draw(uint32_t now) {
+    width = pet_width();
+    height = pet_height();
+    face_top = (height - HEIGHT) / 2;
+    eye_spacing = width < height ? 38 : 50;
     pet_tick(now);
     animate(now);
     for (int i = 0; i < WIDTH * HEIGHT; i++)
@@ -223,12 +236,12 @@ uint16_t *pet_draw(uint32_t now) {
     int duration = f == TIRED ? SLOW_BLINK_MS : BLINK_MS;
     if (elapsed < (unsigned)duration && f != SLEEP)
         b = max_i(16, 256 - (int)(256 * 2 * min_i(elapsed, duration - elapsed) / duration));
-    int cy = 57 + wave(now, BREATH_MS, f == WORK ? 3 : 2);
+    int cy = face_top + 57 + wave(now, BREATH_MS, f == WORK ? 3 : 2);
     int gaze = current.gaze + (f == THINK ? wave(now, 2 * BREATH_MS, 6) : 0);
-    eye(110 + gaze, cy, current.left, -1, b);
-    eye(210 + gaze, cy, current.right, 1, b);
+    eye(width / 2 - eye_spacing + gaze, cy, current.left, -1, b);
+    eye(width / 2 + eye_spacing + gaze, cy, current.right, 1, b);
     if (f != CONNECT)
-        mouth(96 + wave(now, BREATH_MS, 1));
+        mouth(face_top + 96 + wave(now, BREATH_MS, 1));
     effects(f, now);
     footer();
     return pixels;

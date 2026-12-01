@@ -42,13 +42,13 @@ async function loadPet() {
   const module = await WebAssembly.compile(bytes);
   const engine = (await WebAssembly.instantiate(module)).exports;
   const sampleEngine = (await WebAssembly.instantiate(module)).exports;
-  const ctx = $("screen").getContext("2d", { alpha: false }),
-    frame = ctx.createImageData(320, 172);
+  const ctx = $("screen").getContext("2d", { alpha: false });
+  let frame = ctx.createImageData(engine.pet_width(), engine.pet_height());
   function draw(core, t, target, buffer) {
     const rgb = new Uint16Array(
         core.memory.buffer,
         core.pet_draw(t),
-        320 * 172,
+        buffer.width * buffer.height,
       ),
       rgba = buffer.data;
     for (let i = 0, j = 0; i < rgb.length; i++, j += 4) {
@@ -218,14 +218,49 @@ async function loadPet() {
     wire($("raw").value);
   };
   const screen = $("screen");
-  const coords = (e) => {
-    const r = screen.getBoundingClientRect();
-    return [
-      Math.round(((e.clientX - r.left) * 320) / r.width),
-      Math.round(((e.clientY - r.top) * 172) / r.height),
-    ];
-  };
   let pointer = null;
+  function orient(value) {
+    engine.pet_set_rotation(value);
+    screen.width = engine.pet_width();
+    screen.height = engine.pet_height();
+    screen.style.aspectRatio = screen.width + "/" + screen.height;
+    frame = ctx.createImageData(screen.width, screen.height);
+    $("stage").dataset.rotation = value;
+    $("stage").classList.toggle("portrait", screen.height > screen.width);
+    $("size").textContent = screen.width + " × " + screen.height + " px";
+    pointer = null;
+  }
+  $("orientation").value = String(engine.pet_rotation());
+  $("orientation").onchange = () => orient(Number($("orientation").value));
+  orient(engine.pet_rotation());
+  function coords(e) {
+    const r = screen.getBoundingClientRect();
+    const x = Math.max(
+      0,
+      Math.min(
+        screen.width - 1,
+        Math.floor(((e.clientX - r.left) * screen.width) / r.width),
+      ),
+    );
+    const y = Math.max(
+      0,
+      Math.min(
+        screen.height - 1,
+        Math.floor(((e.clientY - r.top) * screen.height) / r.height),
+      ),
+    );
+    // Convert the upright simulated glass position to a native sensor report, as if
+    // the entire device had been turned. The real board and browser then use one mapper.
+    const rotation = engine.pet_rotation();
+    const raw = [
+      [171 - x, y],
+      [y, x],
+      [x, 319 - y],
+      [171 - y, 319 - x],
+    ][rotation];
+    const mapped = engine.pet_map_touch(...raw);
+    return [mapped & 65535, mapped >>> 16];
+  }
   screen.onpointerdown = (e) => {
     if (pointer !== null) return;
     preview = -1;
@@ -250,11 +285,13 @@ async function loadPet() {
     if ([" ", "ArrowLeft", "ArrowRight"].includes(e.key)) {
       e.preventDefault();
       preview = -1;
-      engine.pet_contact(1, 160, 85, clock);
+      const x = screen.width / 2,
+        y = screen.height / 2;
+      engine.pet_contact(1, x, y, clock);
       engine.pet_contact(
         0,
-        e.key === " " ? 160 : e.key === "ArrowLeft" ? 85 : 235,
-        85,
+        x + (e.key === " " ? 0 : e.key === "ArrowLeft" ? -65 : 65),
+        y,
         clock,
       );
     }

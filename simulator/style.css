@@ -643,3 +643,30 @@ pre {
     padding-top: 12px;
   }
 }
+
+.stage.portrait .assembly {
+  width: min(48%, 215px);
+  margin-top: 30px;
+}
+.stage[data-rotation="3"] .case::after,
+.stage[data-rotation="2"] .case::after {
+  right: auto;
+  left: -6px;
+  border-radius: 3px 0 0 3px;
+}
+.stage[data-rotation="3"] .caseprint,
+.stage[data-rotation="2"] .caseprint {
+  transform: rotate(180deg);
+}
+.previewfoot {
+  flex-wrap: wrap;
+}
+@media (max-width: 420px) {
+  .previewfoot {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .previewfoot select {
+    font-size: 11px;
+  }
+}

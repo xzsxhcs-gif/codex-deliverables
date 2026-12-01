@@ -33,10 +33,32 @@ def test(b, width, height, mobile, url):
     state = page.locator("#readout")
     expect(state).to_contain_text("待机")
     assert page.evaluate("document.documentElement.scrollWidth") <= width
+    assert page.locator("#orientation").input_value() == "1"
     if args.screenshots:
         target = ROOT / "docs/images" / ("mobile.png" if mobile else "desktop.png")
         page.wait_for_timeout(480)
         page.screenshot(path=str(target), full_page=True)
+    screen = page.locator("#screen")
+    for rotation in ("0", "3", "2", "1"):
+        page.locator("#orientation").select_option(rotation)
+        w, h = (320, 172) if int(rotation) % 2 else (172, 320)
+        assert (screen.get_attribute("width"), screen.get_attribute("height")) == (
+            str(w),
+            str(h),
+        )
+        expect(page.locator("#size")).to_have_text(f"{w} × {h} px")
+        screen.scroll_into_view_if_needed()
+        r = screen.bounding_box()
+        assert abs(r["width"] / r["height"] - w / h) < 0.025
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        # Swipe left and back on the reoriented glass, including both reversed mounts.
+        cy = r["y"] + r["height"] * 0.55
+        for a, z, label in ((0.8, 0.18, "任务页"), (0.18, 0.8, "宠物页")):
+            page.mouse.move(r["x"] + a * r["width"], cy)
+            page.mouse.down()
+            page.mouse.move(r["x"] + z * r["width"], cy, steps=6)
+            page.mouse.up()
+            expect(state).to_contain_text(label)
     faces = page.locator(".face")
     assert faces.count() == 16
     for btn in faces.all():

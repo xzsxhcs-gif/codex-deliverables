@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 exports=()
-for name in reset tick contact cancel_touch offline preview face online page source progress status metric queue send_byte draw; do
+for name in rotation width height set_rotation map_touch reset tick contact cancel_touch offline preview face online page source progress status metric queue send_byte draw; do
   exports+=("-Wl,--export=pet_$name")
 done
 "${ZIG:-zig}" cc -target wasm32-freestanding -Oz -fno-builtin -nostdlib -Ishared/core/include \

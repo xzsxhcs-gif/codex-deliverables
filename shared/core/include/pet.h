@@ -26,6 +26,11 @@ enum Source { CODEX, COMFY, SOURCE_COUNT };
 enum Status { CLEAR, WAITING, LOADING, RUNNING, TESTING, SAMPLING, DONE, FAILED };
 enum { WIDTH = 320, HEIGHT = 172, LINE_LIMIT = 512 };
 // The clock is monotonic in milliseconds, supplied by the USB board or browser.
+int pet_rotation(void);
+int pet_width(void);
+int pet_height(void);
+void pet_set_rotation(int value);
+int pet_map_touch(int raw_x, int raw_y);
 void pet_reset(uint32_t now);
 void pet_tick(uint32_t now);
 void pet_contact(int down, int x, int y, uint32_t now);

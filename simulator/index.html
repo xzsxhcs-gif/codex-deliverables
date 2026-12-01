@@ -73,7 +73,7 @@
               </div>
               <div class="dimension">
                 <i></i>
-                320 × 172 px
+                <span id="size">320 × 172 px</span>
                 <i></i>
               </div>
             </div>
@@ -82,6 +82,15 @@
           </div>
           <div class="previewfoot">
             <span id="readout">启动中…</span>
+            <label>
+              屏幕方向
+              <select id="orientation">
+                <option value="1" selected>横屏</option>
+                <option value="3">反向横屏</option>
+                <option value="0">竖屏</option>
+                <option value="2">反向竖屏</option>
+              </select>
+            </label>
             <label>
               动画速度
               <select id="speed">

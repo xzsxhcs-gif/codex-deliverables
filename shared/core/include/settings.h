@@ -1,4 +1,11 @@
 #pragma once
+// Vendor rotation IDs: 1 = landscape (default), 3 = opposite landscape, 0/2 = portrait.
+#ifndef CLAWD_ROTATION
+#define CLAWD_ROTATION 1
+#endif
+#if CLAWD_ROTATION < 0 || CLAWD_ROTATION > 3
+#error "CLAWD_ROTATION must be 0, 1, 2 or 3"
+#endif
 // Edit here, rebuild firmware and the WebAssembly viewer together. All times in ms.
 enum {
     FRAME_MS = 40,

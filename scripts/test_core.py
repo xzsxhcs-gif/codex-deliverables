@@ -54,6 +54,7 @@ def tap(t, x=80, end=None):
 
 class Engine(unittest.TestCase):
     def setUp(self):
+        p.pet_set_rotation(1)
         p.pet_reset(0)
 
     def test_protocol_fixture(self):
@@ -148,6 +149,35 @@ class Engine(unittest.TestCase):
         self.assertEqual(p.pet_face(), 2)
         p.pet_tick(9000)
         self.assertFalse(p.pet_online())
+
+    def test_all_rotation_corners_and_progress(self):
+        origins = [(171, 0), (0, 0), (0, 319), (319, 171)]
+        points = [(0, 0), (171, 0), (0, 319), (171, 319)]
+        for r in range(4):
+            p.pet_set_rotation(r)
+            w, h = p.pet_width(), p.pet_height()
+            self.assertEqual((w, h), (320, 172) if r % 2 else (172, 320))
+            out = [p.pet_map_touch(x, y) for x, y in points]
+            corners = [(v & 65535, v >> 16) for v in out]
+            self.assertEqual(corners[0], origins[r])
+            self.assertEqual(
+                set(corners), {(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)}
+            )
+            self.assertEqual(p.pet_map_touch(-1, 10), -1)
+            self.assertEqual(p.pet_map_touch(0, 320), -1)
+            send(
+                dict(type="task", source="comfyui", status="sampling", progress=67),
+                1000,
+            )
+            fb = p.pet_draw(1100)
+            margin = 17 if r % 2 else 10
+            y = (h - 8) * w
+            bar = w - 2 * margin
+            filled = bar * 67 // 100
+            self.assertEqual(fb[y + margin], fb[y + margin + filled - 1])
+            self.assertGreater(fb[y + margin], fb[y + margin + filled])
+            self.assertEqual(fb[y + margin - 1], 0)
+            self.assertEqual(fb[y + w - margin], 0)
 
     def test_all_poses(self):
         import hashlib
