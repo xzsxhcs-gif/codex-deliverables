@@ -1,0 +1,37 @@
+name: Download Clawd Mini full bundle
+on:
+  push:
+    branches: [main]
+    paths: ['releases/clawd-mini.json']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify inputs and assemble complete offline package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          source_sha=$(jq -er .source releases/clawd-mini.json)
+          artifact=$(jq -er .windows_artifact releases/clawd-mini.json)
+          git fetch --depth=1 origin "$source_sha"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/windows.zip"
+          python scripts/package_release.py "$RUNNER_TEMP/windows.zip" "$RUNNER_TEMP/staged"
+          version=$(jq -er .version releases/clawd-mini.json)
+          unzip -q "$RUNNER_TEMP/staged/Clawd-Mini-$version-Full.zip" -d "$RUNNER_TEMP/full"
+          echo "BUNDLE_NAME=Clawd-Mini-$version-Full" >> "$GITHUB_ENV"
+      - name: Upload complete downloadable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BUNDLE_NAME }}
+          path: ${{ runner.temp }}/full
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
