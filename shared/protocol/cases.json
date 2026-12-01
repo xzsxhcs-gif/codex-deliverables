@@ -1,0 +1,18 @@
+[
+  [true,"{\"version\":1,\"type\":\"heartbeat\"}"],
+  [true,"{\"version\":1,\"type\":\"system\",\"cpu\":35,\"gpu\":92,\"memory\":60,\"vram\":null,\"gpu_temp\":72}"],
+  [true,"{\"version\":1,\"type\":\"task\",\"source\":\"comfyui\",\"status\":\"sampling\",\"progress\":67,\"message\":\"正在生成图片\"}"],
+  [true,"{\"version\":1,\"type\":\"task\",\"source\":\"codex\",\"status\":\"completed\",\"progress\":null}"],
+  [true,"{\"version\":1,\"type\":\"heartbeat\",\"extra\":{\"history\":[1.2e-3,true,null,\"\\uD83D\\uDE00\"]}}\r"],
+  [true,"{\"versi\\u006fn\":1,\"type\":\"heartbeat\"}"],
+  [false,"[]"],[false,"null"],[false,""],[false,"{\"version\":2,\"type\":\"heartbeat\"}"],
+  [false,"{\"version\":true,\"type\":\"heartbeat\"}"],[false,"{\"version\":1,\"type\":\"other\"}"],
+  [false,"{\"version\":1,\"type\":\"heartbeat\"}{}"],[false,"{\"version\":1,\"type\":\"heartbeat\",}"],
+  [false,"{\"version\":1,\"version\":2,\"type\":\"heartbeat\"}"],
+  [false,"{\"version\":1,\"type\":\"heartbeat\",\"future\":\"\\uDC00\"}"],
+  [false,"{\"version\":1,\"type\":\"task\",\"source\":\"codex\",\"status\":\"running\",\"progress\":101}"],
+  [false,"{\"version\":1,\"type\":\"system\",\"cpu\":-1}"],
+  [false,"{\"version\":1,\"type\":\"system\",\"locked\":1}"],
+  [false,"{\"version\":1,\"type\":\"system\",\"memory\":01}"],
+  [false,"{\"version\":1,\"type\":\"task\",\"source\":\"comfyui\",\"status\":\"mystery\"}"]
+]

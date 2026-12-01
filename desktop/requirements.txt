@@ -1,0 +1,7 @@
+pyserial==3.5
+psutil==7.0.0
+websocket-client==1.8.0
+nvidia-ml-py==12.570.86
+Pillow==11.3.0
+pystray==0.19.5
+pywin32==310; sys_platform == "win32"

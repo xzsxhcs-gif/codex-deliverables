@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <title>Clawd Mini · 设备模拟器</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a href="#top" class="brand">
+          <i class="brandmark">
+            <b></b>
+            <b></b>
+          </i>
+          Clawd Mini
+        </a>
+        <span class="navsub">/ &nbsp; 设备模拟器</span>
+        <a class="protocol-link" href="#protocol">协议监视器 ↘</a>
+      </div>
+    </header>
+    <main class="wrap" id="top">
+      <div class="title">
+        <div>
+          <span class="eyebrow">
+            <i></i>
+            DEVICE SIMULATOR
+          </span>
+          <h1>
+            Clawd Mini
+            <span>.</span>
+          </h1>
+          <p>桌面电子宠物与电脑任务状态终端</p>
+        </div>
+        <span class="version">FW&nbsp; 1.0.0</span>
+      </div>
+      <div class="workspace">
+        <section class="panel preview">
+          <div class="panelhead">
+            <h2>
+              <i class="status-dot" id="dot"></i>
+              设备预览
+            </h2>
+            <span class="mono" id="connection">正在启动</span>
+          </div>
+          <div class="stage" id="stage">
+            <div class="stage-meta">
+              ESP32-S3
+              <i></i>
+              LCD 1.47″
+            </div>
+            <div class="assembly">
+              <div class="case">
+                <i class="screw tl"></i>
+                <i class="screw tr"></i>
+                <i class="screw bl"></i>
+                <i class="screw br"></i>
+                <div class="glass">
+                  <canvas
+                    id="screen"
+                    width="320"
+                    height="172"
+                    tabindex="0"
+                    aria-label="电子宠物触摸屏，空格模拟单击，左右键换页"
+                  ></canvas>
+                </div>
+                <div class="caseprint">
+                  CLAWD
+                  <b>MINI</b>
+                </div>
+              </div>
+              <div class="dimension">
+                <i></i>
+                320 × 172 px
+                <i></i>
+              </div>
+            </div>
+            <div class="corner c1"></div>
+            <div class="corner c2"></div>
+          </div>
+          <div class="previewfoot">
+            <span id="readout">启动中…</span>
+            <label>
+              动画速度
+              <select id="speed">
+                <option value=".5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+          </div>
+        </section>
+        <section class="panel console">
+          <div class="panelhead">
+            <h2>事件控制台</h2>
+            <span class="mono">INPUT</span>
+          </div>
+          <div class="controls">
+            <div class="tabs" role="group" aria-label="事件来源">
+              <button class="selected" data-tab="codex">Codex</button>
+              <button data-tab="comfyui">ComfyUI</button>
+              <button data-tab="system">系统</button>
+            </div>
+            <div id="task-controls">
+              <h3 id="event-title">Codex 任务</h3>
+              <div class="event-grid" id="events"></div>
+              <div id="sample" hidden>
+                <label>
+                  采样进度
+                  <output id="pct">45%</output>
+                  <input
+                    id="progress"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="45"
+                  />
+                </label>
+                <label>
+                  队列数量
+                  <input type="number" id="queue" min="0" max="99" value="1" />
+                </label>
+              </div>
+            </div>
+            <div id="system-controls" hidden>
+              <h3>电脑负载</h3>
+              <label>
+                CPU
+                <output id="cpuVal">0%</output>
+                <input type="range" id="cpu" min="0" max="100" value="0" />
+              </label>
+              <label>
+                GPU
+                <output id="gpuVal">0%</output>
+                <input type="range" id="gpu" min="0" max="100" value="0" />
+              </label>
+              <button id="lock" class="wide">模拟锁屏</button>
+            </div>
+            <div class="link-row">
+              <div>
+                模拟 USB 连接
+                <small id="link-label">电脑联动</small>
+              </div>
+              <button
+                id="link"
+                role="switch"
+                aria-label="模拟 USB 连接"
+                aria-checked="true"
+              >
+                <i></i>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="panel gallery">
+        <div class="panelhead">
+          <h2>表情图鉴</h2>
+          <button id="auto" class="textbutton">恢复自动状态 ↗</button>
+        </div>
+        <div class="faces" id="faces"></div>
+      </section>
+      <details class="panel" id="protocol">
+        <summary>
+          <h2>协议监视器</h2>
+          <span class="mono">JSON LINES</span>
+        </summary>
+        <div class="logbody">
+          <label for="raw">发送一行 UTF-8 JSON</label>
+          <form id="send">
+            <input
+              id="raw"
+              value='{"version":1,"type":"heartbeat"}'
+              spellcheck="false"
+            />
+            <button>发送</button>
+          </form>
+          <pre id="log" aria-label="最近通信数据"></pre>
+        </div>
+      </details>
+      <p class="hint">
+        轻点屏幕互动，长按放松，左右滑动切换宠物、任务与负载页。
+      </p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
