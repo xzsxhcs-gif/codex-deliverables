@@ -78,9 +78,10 @@ internal sealed class AudioDevices(Action<AudioChange> notify) : IMMNotification
     [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern uint CM_Get_Device_IDW(uint node, StringBuilder buffer, int length, uint flags);
 
-    public void Watch(IEnumerable<string> ids)
+    public bool Watch(IEnumerable<string> ids)
     {
         var targets = ids.ToHashSet();
+        bool added = false;
         foreach (var id in watched.Keys.Where(id => !targets.Contains(id)).ToArray())
         {
             var device = watched[id];
@@ -91,9 +92,10 @@ internal sealed class AudioDevices(Action<AudioChange> notify) : IMMNotification
         foreach (var id in targets.Where(id => !watched.ContainsKey(id)))
         {
             var device = devices.GetDevice(id);
-            try { device.AudioEndpointVolume.OnVolumeNotification += OnVolume; watched[id] = device; }
+            try { device.AudioEndpointVolume.OnVolumeNotification += OnVolume; watched[id] = device; added = true; }
             catch { device.Dispose(); throw; }
         }
+        return added;
     }
 
     private void OnVolume(AudioVolumeNotificationData data) { if (!data.Muted) notify(new()); }

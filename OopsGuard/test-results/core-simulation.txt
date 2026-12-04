@@ -1,0 +1,30 @@
+PASS Pre-mute before disconnection, preserve existing mute
+PASS Persist recovery before native mutation
+PASS System unmute triggers re-arming
+PASS Disconnect pauses once; reconnect keeps speakers silent
+PASS Fast disconnect event survives final online snapshot
+PASS Starting with headset offline does not pause unrelated sessions
+PASS Confirmation gates recovery; guard must be disabled
+PASS Crash restart preserves first snapshot and original mute states
+PASS Partial restore retains missing device for retry
+PASS One failing speaker does not prevent protecting the next
+PASS Corrupt recovery journal prevents any mute write
+PASS Refuse to arm headset as speaker
+PASS Route recovery is opt-in and needs a real return
+PASS Restore only previously owned multimedia role
+PASS Do not reclaim unrelated output
+PASS First sample is a baseline; sum upload and download once
+PASS Counter reset never creates a spike
+PASS Network change ignores unobserved bytes
+PASS Reconnect starts new session, calendar totals survive
+PASS Different SSIDs and adapters have separate baselines
+PASS Long gaps and reversed clocks do not bill unseen traffic
+PASS Local midnight and month boundary conserve bytes
+PASS Threshold warnings persist, acknowledge and deduplicate
+PASS Sustained rate requires two intervals and rearms after cooldown
+PASS Restart never charges offline gap or repeats calendar threshold
+PASS Bad limits rejected before sampling
+PASS Failed module leaves other module operable
+PASS Async handler failure remains isolated
+PASS Atomic storage ignores abandoned temp file
+29/29 passed

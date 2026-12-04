@@ -5,8 +5,9 @@ using OopsGuard.Desktop.Platform;
 
 namespace OopsGuard.Desktop;
 
-internal sealed class TrafficModule : IDisposable
+internal sealed class TrafficModule : IGuardModule
 {
+    public string Name => TrafficPolicy.Name;
     private readonly Dispatcher ui;
     private readonly Func<Settings> settings;
     private readonly GuardHost host;

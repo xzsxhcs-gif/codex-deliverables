@@ -17,6 +17,7 @@ public partial class MainWindow : Window
     private readonly GuardHost host;
     private readonly AudioModule audio;
     private readonly TrafficModule traffic;
+    private readonly IGuardModule[] modules;
     private readonly Forms.NotifyIcon tray;
     private bool ready, closing;
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
@@ -27,12 +28,22 @@ public partial class MainWindow : Window
         InitializeComponent();
         folder = dataFolder ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OopsGuard");
         settingsFile = new(Path.Combine(folder, "settings.json"), () => new());
-        settings = settingsFile.Read();
+        string? configIssue = null;
+        try { settings = settingsFile.Read(); }
+        catch (System.Text.Json.JsonException error)
+        {
+            var bad = Path.Combine(folder, $"settings-damaged-{Guid.NewGuid():N}.json");
+            File.Move(Path.Combine(folder, "settings.json"), bad);
+            settings = new();
+            configIssue = "配置损坏，已保留原件并关闭守卫。可在音频页确认恢复。" + error.Message;
+        }
         log = new(folder);
         host = new(log.Record);
         host.Dispatch("系统", log.Load);
+        if (configIssue != null) host.Event("系统", Health.Warning, configIssue);
         audio = new(Dispatcher, () => settings, host, folder);
         traffic = new(Dispatcher, () => settings, host, folder);
+        modules = [audio, traffic];
         tray = new Forms.NotifyIcon { Text = "OopsGuard · 防护中心", Icon = System.Drawing.SystemIcons.Shield, Visible = true };
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add("打开防护中心", null, (_, _) => Reveal());
@@ -65,8 +76,7 @@ public partial class MainWindow : Window
         ready = true;
         Nav.SelectedIndex = 0;
         SystemEvents.PowerModeChanged += PowerChanged;
-        host.Dispatch(AudioPolicy.Name, audio.Configure);
-        host.Dispatch(TrafficPolicy.Name, traffic.Configure);
+        foreach (var module in modules) host.Dispatch(module.Name, module.Configure);
         RenderRecent();
     }
 
@@ -96,8 +106,7 @@ public partial class MainWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         SystemEvents.PowerModeChanged -= PowerChanged;
-        host.Dispatch(AudioPolicy.Name, audio.Dispose);
-        host.Dispatch(TrafficPolicy.Name, traffic.Dispose);
+        foreach (var module in modules) host.Dispatch(module.Name, module.Dispose);
         tray.Visible = false;
         tray.ContextMenuStrip?.Dispose();
         tray.Dispose();
@@ -170,8 +179,10 @@ public partial class MainWindow : Window
     private void LoadDevices()
     {
         var snapshot = audio.Discover();
+        var duplicates = snapshot.Outputs.GroupBy(d => d.Name).Where(g => g.Count() > 1)
+            .Select(g => g.Key).ToHashSet();
         var choices = snapshot.Outputs.Select(d => new Choice(d.Id,
-            $"{d.Name} · {d.Transport}{(d.Active ? "" : " · 离线")}{(d.Id == snapshot.DefaultId ? " · 默认" : "")}")).ToList();
+            $"{d.Name}{(duplicates.Contains(d.Name) ? " [" + d.Id[^Math.Min(9,d.Id.Length)..] + "]" : "")} · {d.Transport}{(d.Active ? "" : " · 离线")}{(d.Id == snapshot.DefaultId ? " · 默认" : "")}")).ToList();
         foreach (var id in settings.Speakers.Append(settings.Headset).Where(id => id.Length > 0).Distinct())
             if (choices.All(x => x.Id != id)) choices.Add(new(id, "已保存的离线端点 · " + id));
         Headset.ItemsSource = choices;
@@ -188,7 +199,7 @@ public partial class MainWindow : Window
         var ids = Speakers.SelectedItems.Cast<Choice>().Select(x => x.Id).Distinct().ToArray();
         if (Headset.SelectedValue is not string id || ids.Length == 0 || ids.Contains(id))
         { MessageBox.Show(this, "请选择目标耳机和至少一个不同的扬声器。"); return; }
-        if (audio.Pending != 0 && settings.Speakers.Except(ids).Any())
+        if (audio.RecoveryEntries.Keys.Except(ids).Any())
         { MessageBox.Show(this, "更换受保护扬声器前，请先解除保护并恢复原端点。"); return; }
         Save(settings with { AudioEnabled = true, Headset = id, Speakers = ids, RestoreHeadsetRoute = RouteOnReturn.IsChecked == true });
         audio.Configure();

@@ -3,8 +3,9 @@ using OopsGuard.Desktop.Platform;
 
 namespace OopsGuard.Desktop;
 
-internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardHost host, string folder) : IDisposable
+internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardHost host, string folder) : IGuardModule
 {
+    public string Name => AudioPolicy.Name;
     private AudioDevices? devices;
     private AudioPolicy? policy;
     private ReconnectPolicy reconnect = new();
@@ -13,7 +14,8 @@ internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardH
     private bool refreshQueued;
     private bool pendingDisconnect;
     public AudioSnapshot? Latest { get; private set; }
-    public int Pending => Journal.Read().Count;
+    public IReadOnlyDictionary<string, MuteLease> RecoveryEntries => Journal.Read();
+    public int Pending => RecoveryEntries.Count;
     private JsonFile<Dictionary<string, MuteLease>> Journal { get; } =
         new(Path.Combine(folder, "mute-recovery.json"), () => []);
     private AudioDevices Devices => devices ??= new AudioDevices(change =>
@@ -71,7 +73,7 @@ internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardH
             host.Event(AudioPolicy.Name, Health.Ok, message);
         });
         // Protect all writable endpoints before subscribing to external changes.
-        Devices.Watch(snapshot.Outputs.Where(d => d.Active && config.Speakers.Contains(d.Id)).Select(d => d.Id));
+        bool newlyWatched = Devices.Watch(snapshot.Outputs.Where(d => d.Active && config.Speakers.Contains(d.Id)).Select(d => d.Id));
         if (reconnect.Observe(config, snapshot, edge))
         {
             DefaultRoute.RestoreMultimedia(config.Headset);
@@ -79,7 +81,8 @@ internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardH
             host.Event(AudioPolicy.Name, actual == config.Headset ? Health.Ok : Health.Warning,
                 actual == config.Headset ? "已验证默认多媒体输出恢复到耳机" : "切换请求已发出，Windows 尚未确认");
         }
-        if (edge && snapshot.Outputs.Any(d => d.Id == config.Headset && d.Active))
+        // Recheck after installing watches to close the initial subscribe gap.
+        if (newlyWatched || (edge && snapshot.Outputs.Any(d => d.Id == config.Headset && d.Active)))
             policy.Inspect(config, snapshot);
     }
 
