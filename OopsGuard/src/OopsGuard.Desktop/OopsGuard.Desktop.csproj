@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>OopsGuard</AssemblyName>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../OopsGuard.Core/OopsGuard.Core.csproj"/>
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1"/>
+    <Content Include="../../LICENSE;../../THIRD_PARTY_NOTICES.md;../../licenses/*" CopyToOutputDirectory="PreserveNewest" Link="licenses/%(Filename)%(Extension)"/>
+  </ItemGroup>
+  <Target Name="CopyRuntimeLicenses" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
+    <Copy SourceFiles="%(ResolvedRuntimePack.PackageDirectory)/LICENSE" DestinationFiles="$(PublishDir)licenses/%(ResolvedRuntimePack.NuGetPackageId)-LICENSE" Condition="Exists('%(ResolvedRuntimePack.PackageDirectory)/LICENSE')"/>
+    <Copy SourceFiles="%(ResolvedRuntimePack.PackageDirectory)/LICENSE.TXT" DestinationFiles="$(PublishDir)licenses/%(ResolvedRuntimePack.NuGetPackageId)-LICENSE.TXT" Condition="Exists('%(ResolvedRuntimePack.PackageDirectory)/LICENSE.TXT')"/>
+    <Copy SourceFiles="%(ResolvedRuntimePack.PackageDirectory)/THIRD-PARTY-NOTICES.TXT" DestinationFiles="$(PublishDir)licenses/%(ResolvedRuntimePack.NuGetPackageId)-THIRD-PARTY-NOTICES.TXT" Condition="Exists('%(ResolvedRuntimePack.PackageDirectory)/THIRD-PARTY-NOTICES.TXT')"/>
+  </Target>
+</Project>

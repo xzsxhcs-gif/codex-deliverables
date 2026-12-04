@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/OopsGuard.Core/OopsGuard.Core.csproj"/>
+  <Project Path="src/OopsGuard.Desktop/OopsGuard.Desktop.csproj"/>
+  <Project Path="tests/OopsGuard.Tests/OopsGuard.Tests.csproj"/>
+</Solution>

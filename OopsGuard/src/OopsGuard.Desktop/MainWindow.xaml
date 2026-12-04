@@ -1,0 +1,103 @@
+<Window x:Class="OopsGuard.Desktop.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="OopsGuard · 防护中心" Width="960" Height="700" MinWidth="680" MinHeight="500"
+ FontFamily="Segoe UI Variable Text, Microsoft YaHei UI" FontSize="14" WindowStartupLocation="CenterScreen">
+ <Window.Resources>
+  <Style x:Key="Title" TargetType="TextBlock"><Setter Property="FontSize" Value="28"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,18"/></Style>
+  <Style x:Key="Label" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,14,0,6"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="Card" TargetType="Border"><Setter Property="CornerRadius" Value="10"/><Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="#687D8796"/><Setter Property="Padding" Value="18"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+  <Style x:Key="Action" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Margin" Value="0,5,8,5"/><Setter Property="Padding" Value="12,6"/></Style>
+ </Window.Resources>
+ <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="168"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <DockPanel Margin="12,20,0,12">
+   <TextBlock DockPanel.Dock="Top" Text="OopsGuard" FontWeight="Bold" FontSize="21" Margin="10,0,0,20"/>
+   <ListBox x:Name="Nav" SelectionChanged="Navigate" BorderThickness="0">
+    <ListBoxItem Content="防护概览"/><ListBoxItem Content="音频守卫"/><ListBoxItem Content="流量守卫"/>
+    <ListBoxItem Content="防护记录"/><ListBoxItem Content="全局设置"/>
+   </ListBox>
+  </DockPanel>
+  <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Margin="20,20,18,12">
+   <Grid x:Name="Pages" MaxWidth="920" HorizontalAlignment="Stretch">
+    <StackPanel x:Name="HomePage">
+     <TextBlock Text="防护概览" Style="{StaticResource Title}"/>
+     <Border Style="{StaticResource Card}"><StackPanel>
+      <TextBlock Text="音频守卫" FontSize="18" FontWeight="SemiBold"/>
+      <TextBlock x:Name="AudioSummary" TextWrapping="Wrap" Margin="0,8,0,4"/>
+      <Button Content="管理音频防护" Click="OpenAudio" HorizontalAlignment="Left" Style="{StaticResource Action}"/>
+     </StackPanel></Border>
+     <Border Style="{StaticResource Card}"><StackPanel>
+      <TextBlock Text="流量守卫" FontSize="18" FontWeight="SemiBold"/>
+      <TextBlock x:Name="TrafficSummary" TextWrapping="Wrap" Margin="0,8,0,4"/>
+      <TextBlock x:Name="HomeUsage" TextWrapping="Wrap"/>
+      <Button Content="管理热点流量" Click="OpenTraffic" HorizontalAlignment="Left" Style="{StaticResource Action}"/>
+     </StackPanel></Border>
+     <TextBlock Text="最近事件" Style="{StaticResource Label}"/>
+     <TextBlock x:Name="Recent" TextWrapping="Wrap"/>
+    </StackPanel>
+    <StackPanel x:Name="AudioPage" Visibility="Collapsed">
+     <TextBlock Text="音频守卫" Style="{StaticResource Title}"/>
+     <TextBlock x:Name="AudioState" TextWrapping="Wrap"/>
+     <TextBlock Text="目标耳机" Style="{StaticResource Label}"/>
+     <ComboBox x:Name="Headset" DisplayMemberPath="Caption" SelectedValuePath="Id" AutomationProperties.Name="目标耳机"/>
+     <TextBlock Text="受保护的扬声器（可多选）" Style="{StaticResource Label}"/>
+     <ListBox x:Name="Speakers" SelectionMode="Multiple" DisplayMemberPath="Caption" MaxHeight="180" MinHeight="60" AutomationProperties.Name="受保护的扬声器"/>
+     <TextBlock Text="启用后会立即将勾选的端点静音。断连时尝试暂停媒体，重新连接时沿用 Windows 的输出选择。" TextWrapping="Wrap" Margin="0,10"/>
+     <CheckBox x:Name="RouteOnReturn" Content="重连时尝试恢复原默认多媒体输出（实验性）" Margin="0,5"/>
+     <WrapPanel><Button Content="启用所选防护" Click="EnableAudio" Style="{StaticResource Action}"/>
+      <Button Content="刷新设备" Click="RefreshDevices" Style="{StaticResource Action}"/>
+      <Button Content="Windows 声音设置" Click="SoundSettings" Style="{StaticResource Action}"/></WrapPanel>
+     <TextBlock Text="解除与恢复" Style="{StaticResource Label}"/>
+     <TextBlock x:Name="Recovery" TextWrapping="Wrap"/>
+     <WrapPanel><Button Content="关闭监听并保留静音" Click="DisableAudio" Style="{StaticResource Action}"/>
+      <Button Content="解除保护并恢复…" Click="RestoreAudio" Style="{StaticResource Action}"/></WrapPanel>
+    </StackPanel>
+    <StackPanel x:Name="TrafficPage" Visibility="Collapsed">
+     <TextBlock Text="流量守卫" Style="{StaticResource Title}"/>
+     <TextBlock x:Name="TrafficState" TextWrapping="Wrap"/>
+     <TextBlock Text="手机热点名称（SSID，区分大小写）" Style="{StaticResource Label}"/>
+     <TextBox x:Name="Ssid" MaxLength="32" AutomationProperties.Name="手机热点名称"/>
+     <TextBlock Text="提醒阈值" Style="{StaticResource Label}"/>
+     <UniformGrid Columns="4">
+      <StackPanel Margin="0,0,6,0"><TextBlock Text="本次 · MiB"/><TextBox x:Name="SessionLimit" AutomationProperties.Name="单次阈值"/></StackPanel>
+      <StackPanel Margin="0,0,6,0"><TextBlock Text="每日 · MiB"/><TextBox x:Name="DayLimit" AutomationProperties.Name="每日阈值"/></StackPanel>
+      <StackPanel Margin="0,0,6,0"><TextBlock Text="每月 · MiB"/><TextBox x:Name="MonthLimit" AutomationProperties.Name="每月阈值"/></StackPanel>
+      <StackPanel><TextBlock Text="速率 · MiB/s"/><TextBox x:Name="RateLimit" AutomationProperties.Name="异常速率阈值"/></StackPanel>
+     </UniformGrid>
+     <WrapPanel><Button Content="保存并监测" Click="EnableTraffic" Style="{StaticResource Action}"/>
+      <Button Content="停止监测" Click="DisableTraffic" Style="{StaticResource Action}"/></WrapPanel>
+     <TextBlock Text="热点用量（收发合计）" Style="{StaticResource Label}"/>
+     <TextBlock x:Name="UsageText" TextWrapping="Wrap"/>
+     <TextBlock x:Name="Alerts" TextWrapping="Wrap" Margin="0,8,0,4"/>
+     <WrapPanel><Button Content="确认已读提醒" Click="ConfirmAlerts" Style="{StaticResource Action}"/>
+      <Button Content="查询本次应用明细" Click="AppUsage" Style="{StaticResource Action}"/></WrapPanel>
+     <TextBlock x:Name="ApplicationRows" TextWrapping="Wrap" Margin="0,6,0,12"/>
+    </StackPanel>
+    <StackPanel x:Name="HistoryPage" Visibility="Collapsed">
+     <TextBlock Text="防护记录" Style="{StaticResource Title}"/>
+     <TextBlock x:Name="StorageNote" TextWrapping="Wrap"/>
+     <ListBox x:Name="History" MaxHeight="530" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+      <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="4,5">
+       <StackPanel Orientation="Horizontal"><TextBlock Text="{Binding Time, StringFormat={}{0:MM-dd HH:mm:ss}}" Opacity=".75"/>
+        <TextBlock Text="{Binding Module}" FontWeight="SemiBold" Margin="12,0,0,0"/></StackPanel>
+       <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
+      </StackPanel></DataTemplate></ListBox.ItemTemplate>
+     </ListBox>
+    </StackPanel>
+    <StackPanel x:Name="SettingsPage" Visibility="Collapsed">
+     <TextBlock Text="全局设置" Style="{StaticResource Title}"/>
+     <TextBlock Text="外观" Style="{StaticResource Label}"/>
+     <ComboBox x:Name="ThemePicker" SelectionChanged="ThemeChanged" Width="180" HorizontalAlignment="Left" AutomationProperties.Name="外观">
+      <ComboBoxItem Content="跟随系统"/><ComboBoxItem Content="浅色"/><ComboBoxItem Content="深色"/>
+     </ComboBox>
+     <TextBlock Text="通知与启动" Style="{StaticResource Label}"/>
+     <CheckBox x:Name="Notify" Content="显示系统托盘提醒" Click="SetNotifications" Margin="0,6"/>
+     <CheckBox x:Name="Startup" Content="登录 Windows 后启动到托盘" Click="SetStartup" Margin="0,6"/>
+     <TextBlock Text="关闭窗口后继续在托盘守护。彻底退出可通过托盘菜单操作；已保护的扬声器会保留静音。" TextWrapping="Wrap" Margin="0,14"/>
+     <TextBlock Text="本机数据" Style="{StaticResource Label}"/>
+     <TextBlock x:Name="DataPath" TextWrapping="Wrap"/>
+    </StackPanel>
+   </Grid>
+  </ScrollViewer>
+ </Grid>
+</Window>
