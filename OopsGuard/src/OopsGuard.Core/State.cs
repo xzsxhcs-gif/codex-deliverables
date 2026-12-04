@@ -6,6 +6,7 @@ public sealed record Settings
 {
     public bool AudioEnabled { get; init; }
     public bool RestoreHeadsetRoute { get; init; }
+    public Guid HeadsetActivation { get; init; }
     public string Headset { get; init; } = "";
     public string[] Speakers { get; init; } = [];
     public bool TrafficEnabled { get; init; }

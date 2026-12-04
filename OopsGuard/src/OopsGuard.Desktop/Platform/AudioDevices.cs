@@ -1,14 +1,19 @@
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Diagnostics;
+using System.Threading;
 using NAudio.CoreAudioApi;
 using NAudio.CoreAudioApi.Interfaces;
 using Windows.Media.Control;
 
 namespace OopsGuard.Desktop.Platform;
 
-internal sealed record AudioChange(string? Id = null, bool WentOffline = false);
+internal sealed record AudioChange(string Kind, string? Id = null, bool WentOffline = false)
+{
+    public DateTimeOffset At { get; } = DateTimeOffset.Now;
+}
 
-internal sealed class AudioDevices(Action<AudioChange> notify) : IMMNotificationClient, IMuteControl, IDisposable
+internal sealed class AudioDevices(Action<AudioChange> notify) : IMMNotificationClient, IMuteControl, IHeadsetLevels, IDisposable
 {
     private readonly MMDeviceEnumerator devices = new();
     private readonly Dictionary<string, MMDevice> watched = [];
@@ -98,31 +103,99 @@ internal sealed class AudioDevices(Action<AudioChange> notify) : IMMNotification
         return added;
     }
 
-    private void OnVolume(AudioVolumeNotificationData data) { if (!data.Muted) notify(new()); }
+    private void OnVolume(AudioVolumeNotificationData data) { if (!data.Muted) notify(new("volume")); }
     public bool ReadMute(string id) { using var d = devices.GetDevice(id); return d.AudioEndpointVolume.Mute; }
     public void WriteMute(string id, bool value) { using var d = devices.GetDevice(id); d.AudioEndpointVolume.Mute = value; }
-    public void OnDeviceStateChanged(string id, DeviceState state) => notify(new(id, state != DeviceState.Active));
-    public void OnDeviceRemoved(string id) => notify(new(id, true));
-    public void OnDeviceAdded(string id) => notify(new(id));
+
+    private MMDevice OpenHeadset(string id)
+    {
+        var d = devices.GetDevice(id);
+        try
+        {
+            var key = PropertyKeys.PKEY_AudioEndpoint_FormFactor;
+            // Windows EndpointFormFactor: Headphones=3, Headset=5. Refuse
+            // virtual, speaker and indeterminate endpoints even if selected.
+            if (d.ID != id || d.DataFlow != DataFlow.Render || d.State != DeviceState.Active ||
+                DescribeTransport(d) != "蓝牙" || !d.Properties.Contains(key) ||
+                Convert.ToInt32(d.Properties[key].Value) is not (3 or 5))
+                throw new InvalidOperationException("端点未就绪或无法确认其为物理蓝牙耳机");
+            return d;
+        }
+        catch { d.Dispose(); throw; }
+    }
+
+    public HeadsetLevel ReadHeadset(string id)
+    {
+        using var d = OpenHeadset(id);
+        var volume = d.AudioEndpointVolume;
+        return new(volume.MasterVolumeLevelScalar, volume.Mute);
+    }
+
+    public void RestoreHeadset(string id, HeadsetLevel level)
+    {
+        using var d = OpenHeadset(id);
+        var volume = d.AudioEndpointVolume;
+        if (level.Muted && !volume.Mute) volume.Mute = true;
+        volume.MasterVolumeLevelScalar = level.Scalar;
+        // Some endpoints quantize values; never unmute on failed level readback.
+        if (Math.Abs(volume.MasterVolumeLevelScalar - level.Scalar) > 0.01f)
+            throw new IOException("驱动主音量读回超出 1 个百分点");
+        if (!level.Muted && volume.Mute) volume.Mute = false;
+        if (volume.Mute != level.Muted) throw new IOException("驱动未确认耳机静音位");
+    }
+
+    public void OnDeviceStateChanged(string id, DeviceState state) => notify(new("state/" + state, id, state != DeviceState.Active));
+    public void OnDeviceRemoved(string id) => notify(new("removed", id, true));
+    public void OnDeviceAdded(string id) => notify(new("added", id));
     public void OnDefaultDeviceChanged(DataFlow flow, Role role, string id)
-    { if (flow is DataFlow.Render or DataFlow.All) notify(new(id)); }
-    public void OnPropertyValueChanged(string id, PropertyKey key) => notify(new(id));
+    { if (flow is DataFlow.Render or DataFlow.All) notify(new("default/" + role, id)); }
+    public void OnPropertyValueChanged(string id, PropertyKey key) => notify(new("property", id));
     public void Dispose() { try { Listen(false); } finally { devices.Dispose(); } }
 
-    public static async Task<string> PauseAsync()
+    public static async Task PauseAsync(DateTimeOffset disconnected, GuardHost host)
     {
-        var manager = await GlobalSystemMediaTransportControlsSessionManager.RequestAsync();
-        int playing = 0, paused = 0, failed = 0;
-        foreach (var session in manager.GetSessions())
+        var started = DateTimeOffset.Now;
+        var clock = Stopwatch.StartNew();
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(8));
+        var token = timeout.Token;
+        int playing = 0, success = 0, rejected = 0, errors = 0;
+        void Log(string text) => host.Event(AudioPolicy.Name, Health.Ok, text);
+        Log($"暂停批次发起 {started:O}，断连 {disconnected:O}，应用处理 {(started - disconnected).TotalMilliseconds:F0} ms");
+        try
         {
-            try
+            var manager = await GlobalSystemMediaTransportControlsSessionManager.RequestAsync().AsTask(token);
+            foreach (var session in manager.GetSessions())
             {
-                if (session.GetPlaybackInfo().PlaybackStatus != GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing) continue;
-                playing++;
-                if (await session.TryPauseAsync()) paused++;
+                string source = "未知来源";
+                var sent = DateTimeOffset.Now;
+                var apiClock = Stopwatch.StartNew();
+                try
+                {
+                    token.ThrowIfCancellationRequested();
+                    source = session.SourceAppUserModelId;
+                    if (session.GetPlaybackInfo().PlaybackStatus != GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing) continue;
+                    playing++;
+                    sent = DateTimeOffset.Now;
+                    Log($"暂停 API 发起 {sent:O}，来源 {source}");
+                    apiClock.Restart();
+                    bool accepted = await session.TryPauseAsync().AsTask(token);
+                    if (accepted) success++; else rejected++;
+                    Log($"暂停 API 回执 {DateTimeOffset.Now:O}，来源 {source}，接受 {accepted}，API 耗时 {apiClock.Elapsed.TotalMilliseconds:F0} ms");
+                }
+                catch (Exception ex)
+                {
+                    errors++;
+                    Log($"暂停 API 异常 {DateTimeOffset.Now:O}，来源 {source}，开始 {sent:O}，耗时 {apiClock.Elapsed.TotalMilliseconds:F0} ms，{ex.GetType().Name}");
+                    if (token.IsCancellationRequested) break;
+                }
             }
-            catch (Exception) { failed++; }
         }
-        return $"媒体暂停请求成功 {paused}，检测到播放会话 {playing}，调用异常 {failed}";
+        catch (Exception ex)
+        {
+            errors++;
+            Log($"媒体会话枚举失败 {DateTimeOffset.Now:O}，{ex.GetType().Name}");
+        }
+        host.Event(AudioPolicy.Name, errors + rejected == 0 ? Health.Ok : Health.Warning,
+            $"暂停批次完成 {DateTimeOffset.Now:O}，播放会话 {playing}，成功 {success}，拒绝 {rejected}，异常 {errors}，总耗时 {clock.Elapsed.TotalMilliseconds:F0} ms");
     }
 }

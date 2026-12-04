@@ -1,0 +1,46 @@
+PASS Pre-mute before disconnection, preserve existing mute
+PASS Persist recovery before native mutation
+PASS System unmute triggers re-arming
+PASS Disconnect pauses once; reconnect keeps speakers silent
+PASS Fast disconnect event survives final online snapshot
+PASS Starting with headset offline does not pause unrelated sessions
+PASS Confirmation gates recovery; guard must be disabled
+PASS Crash restart preserves first snapshot and original mute states
+PASS Partial restore retains missing device for retry
+PASS One failing speaker does not prevent protecting the next
+PASS Corrupt recovery journal prevents any mute write
+PASS Refuse to arm headset as speaker
+PASS Route recovery is opt-in and needs a real return
+PASS Restore only previously owned multimedia role
+PASS Do not reclaim unrelated output
+PASS First sample is a baseline; sum upload and download once
+PASS Counter reset never creates a spike
+PASS Network change ignores unobserved bytes
+PASS Reconnect starts new session, calendar totals survive
+PASS Different SSIDs and adapters have separate baselines
+PASS Long gaps and reversed clocks do not bill unseen traffic
+PASS Local midnight and month boundary conserve bytes
+PASS Threshold warnings persist, acknowledge and deduplicate
+PASS Sustained rate requires two intervals and rearms after cooldown
+PASS Restart never charges offline gap or repeats calendar threshold
+PASS Bad limits rejected before sampling
+PASS Failed module leaves other module operable
+PASS Async handler failure remains isolated
+PASS Atomic storage ignores abandoned temp file
+PASS Capture scalar, mute, endpoint, activation and timestamp
+PASS Snapshot reload survives a new file reader
+PASS Confirmed reconnect restores 29.9 after 8 and driver 40.2
+PASS Online volume changes preserve original snapshot bytes
+PASS Repeated active notifications cause exactly one write
+PASS Two independent reconnections each restore the fixed snapshot
+PASS Offline observation and stale timer never write
+PASS Missing corrupt incomplete and out-of-range snapshots do not write
+PASS Wrong endpoint or stale activation never writes
+PASS Only selected headset is written and protected speakers remain muted
+PASS Driver error leaves speaker protection and does not retry same cycle
+PASS Restart online causes no write until a later confirmed reconnection
+PASS Two-second bounce shares pause and defers single restore
+PASS Offline callback without offline snapshot cannot restore
+PASS Unready endpoint skips capture and write
+PASS Offline at process start then stable online restores persisted snapshot
+45/45 passed

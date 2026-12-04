@@ -31,7 +31,7 @@ public sealed class AudioPolicy(IMuteControl output, JsonFile<Dictionary<string,
         bool pause = headsetWasOnline == true && (!online || disconnectEdge);
         if (headsetWasOnline != online || pause)
             host.Event(Name, online && !pause ? Health.Ok : Health.Warning,
-                (headset?.Name ?? "指定耳机") + (pause ? "断连，已安排暂停媒体" : online ? "已连接" : "离线"));
+                (headset?.Name ?? "指定耳机") + (pause ? "检测到断连" : online ? "已连接" : "离线"));
         headsetWasOnline = online && !disconnectEdge;
         if (snapshot.DefaultId != previousRoute)
         {

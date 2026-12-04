@@ -201,8 +201,11 @@ public partial class MainWindow : Window
         { MessageBox.Show(this, "请选择目标耳机和至少一个不同的扬声器。"); return; }
         if (audio.RecoveryEntries.Keys.Except(ids).Any())
         { MessageBox.Show(this, "更换受保护扬声器前，请先解除保护并恢复原端点。"); return; }
-        Save(settings with { AudioEnabled = true, Headset = id, Speakers = ids, RestoreHeadsetRoute = RouteOnReturn.IsChecked == true });
-        audio.Configure();
+        bool begin = !settings.AudioEnabled || settings.Headset != id || settings.HeadsetActivation == Guid.Empty;
+        Save(settings with { AudioEnabled = true, Headset = id, Speakers = ids,
+            HeadsetActivation = begin ? Guid.NewGuid() : settings.HeadsetActivation,
+            RestoreHeadsetRoute = RouteOnReturn.IsChecked == true });
+        audio.Configure(begin);
     });
     private void DisableAudio(object sender, RoutedEventArgs e) => host.Dispatch(AudioPolicy.Name, () =>
     {

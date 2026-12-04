@@ -1,7 +1,7 @@
 using System.Text.Json;
 using OopsGuard.Core;
 
-internal static class Program
+internal static partial class Program
 {
     static readonly Settings Config = new() { AudioEnabled = true, Headset = "head", Speakers = ["a", "b"] };
     static AudioSnapshot Scene(bool online = true, string? route = "head") =>
@@ -9,8 +9,14 @@ internal static class Program
     static readonly DateTimeOffset Start = new(2026, 8, 31, 23, 59, 58, TimeSpan.Zero);
     const long M = TrafficPolicy.MiB;
 
-    static int Main()
+    static int Main(string[] args)
     {
+        if (Environment.GetEnvironmentVariable("OOPSGUARD_TEST_ARGV_LOG") is { Length: > 0 } log)
+        {
+            File.AppendAllText(log, JsonSerializer.Serialize(args) + Environment.NewLine);
+            return args.FirstOrDefault() == Environment.GetEnvironmentVariable("OOPSGUARD_TEST_FAIL_STEP") ? 47 : 0;
+        }
+        if (args is ["--check-media-api", var assembly]) return CheckMediaReferences(assembly);
         (string name, Action<Fixture> run)[] cases =
         [
             ("Pre-mute before disconnection, preserve existing mute", f =>
@@ -73,6 +79,7 @@ internal static class Program
             ("Atomic storage ignores abandoned temp file", f =>
             { f.Inspect(); File.WriteAllText(f.JournalPath+".tmp","{"); Equal(2,f.Journal.Read().Count); }),
         ];
+        cases = [.. cases, .. SnapshotCases()];
         int failures = 0;
         foreach (var test in cases)
         {

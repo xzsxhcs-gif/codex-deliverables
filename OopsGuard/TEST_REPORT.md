@@ -1,3 +1,19 @@
+# 测试报告 · 0.1.0-dev.2
+
+云端 Linux x64，.NET SDK 10.0.404、PowerShell 7.6.9。开发候选交叉编译 Release 0 警告 / 0 错误。最终干净提交构建的时间、提交及产物校验见交付目录的 BUILD-RECEIPT.json、SHA256SUMS.txt 和 FINAL-REPORT.md。
+
+| 测试 | 实际结果 | 范围 |
+| --- | --- | --- |
+| 核心策略与持久化 | 45/45 PASS（原 29 项断言保留，新增 16 项） | 模拟蓝牙端点与流量；使用真实临时 JSON 文件。 |
+| PowerShell 原生参数/非零退出 | 5/5 PASS | 7.6.9 Linux 原生进程记录 argv。成功路径检查 restore/build 的 -m:1；分别在还原、编译、测试、发布注入退出码 47，确认终止。 |
+| 桌面程序集 GSMTC 引用 | 1/1 PASS | 读取已编译元数据，确认有 TryPauseAsync，且无 TryPlayAsync 或 TryTogglePlayPauseAsync。 |
+| 真实 dotnet 链路 | PASS | Linux 同版本 PowerShell 实际执行还原、编译、运行测试及自包含发布；WPF 仅在 Windows 可执行。 |
+| Windows dev.2 | 未执行 | 启动、驱动音量步进、耳机身份判定、稳定时间、瞬态原因和声学漏音均待本地实机。 |
+
+[45 项测试名称与结果](test-results/dev2-core.txt) · [6 项接口回归](test-results/dev2-integration.txt)。云端本轮无失败用例。dev.1 实机曾成功暂停本机播放器及 Edge，Realtek 仍静音，默认输出能回切；当时 29.9% → 8% → 重连 40.2% 是本轮回归基线。dev.1 手工等价构建与 WPF 冒烟已通过，原脚本在 Windows 出现 MSB1008。下面保留上一版云端报告的原始状态。
+
+---
+
 # 测试报告 · 0.1.0-dev.1
 
 2026-12-04。云端 Linux x64，.NET SDK 10.0.404，目标 Windows x64，.NET / Windows Desktop runtime 10.0.15。本次没有连接本地 Windows 硬件。
