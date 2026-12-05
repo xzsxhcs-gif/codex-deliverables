@@ -1,0 +1,20 @@
+{
+  "version": "0.1.0-dev.2",
+  "commit": "aeeafbb0d646514bd394e85787e4deb06719a8ee",
+  "informationalVersion": "0.1.0-dev.2+aeeafbb0d646514bd394e85787e4deb06719a8ee",
+  "rid": "win-x64",
+  "selfContained": true,
+  "sdk": "10.0.404",
+  "powershell": "7.6.9",
+  "wpfSmoke": "skipped",
+  "receiptType": "reconstructed from recovered archive, fixed Git tree and retained repeat-build log",
+  "archiveFiles": 487,
+  "sourceFiles": 50,
+  "coreTestsPassed": 45,
+  "integrationChecksPassed": 6,
+  "sha256": {
+    "OopsGuard-0.1.0-dev.2-win-x64.zip": "80561ef9fc3866de1bdbf39e327637dedbc5d52accd439ba058c0f7a43b81795",
+    "OopsGuard-0.1.0-dev.2-source.zip": "d6869cc246f7cab15b988790e051663be7af8c4b11f994b0035c9bd000cc5e71",
+    "OopsGuard.dll": "f1a33e97ed7198b4c9220e21ac75fe83050bad5798bfceae35a8579ea0cecf6e"
+  }
+}
