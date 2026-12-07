@@ -1,0 +1,16 @@
+{
+  "name": "pirate-coin-baguette-expedition",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "assets": "node scripts/manifest.mjs",
+    "test": "node --test test/*.test.ts",
+    "offline": "node scripts/build.mjs && node scripts/offline.mjs"
+  }
+}

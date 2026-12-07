@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171817"><meta name="description" content="操纵披着暗红斗篷的法棍，闯过盐蚀地牢，向海盗币守护者取回第一枚海盗币。"><title>海盗币：法棍的远征 · Pirate Coin</title><link rel="icon" href="./assets/ui/glyphs/coin.png"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<main id="shell" data-screen="menu" aria-label="海盗币：法棍的远征">
+  <div id="harbor" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
+  <header class="mast"><div class="mast-place"><img data-icon="wheel" src="./assets/ui/glyphs/wheel.png" alt=""><span id="place">盐蚀港</span><i></i><small id="where">远征营地</small></div><div class="mast-tools">
+    <span class="purse" title="可用海盗币" aria-label="可用海盗币"><img data-icon="coin" src="./assets/ui/glyphs/coin.png" alt=""><b id="balance">0</b></span>
+    <button class="iconbtn" data-act="mute" id="soundButton" title="静音" aria-label="静音"><img data-icon="sound" src="./assets/ui/glyphs/sound.png" alt=""></button>
+    <button class="iconbtn" data-act="full" id="fullButton" title="切换全屏" aria-label="切换全屏"><img data-icon="fullscreen" src="./assets/ui/glyphs/fullscreen.png" alt=""></button>
+    <button class="iconbtn" data-act="pause" id="pauseButton" title="暂停" aria-label="暂停"><b>Ⅱ</b></button>
+  </div></header>
+  <section id="menu" aria-label="主菜单">
+    <div class="menu-inner"><div class="title-crest" aria-hidden="true"><span></span><img data-icon="crest" src="./assets/ui/glyphs/crest.png" alt=""><span></span></div>
+      <h1>海盗币</h1><div class="subtitle"><i></i>法棍的远征<i></i></div>
+      <p class="latin">PIRATE COIN<span>·</span>THE BAGUETTE EXPEDITION</p>
+      <nav class="menu-list" aria-label="营地行动">
+        <button data-act="start" class="start-action"><img data-icon="blades" src="./assets/ui/glyphs/blades.png" alt=""><strong id="startLabel">开始远征</strong><kbd>Enter</kbd></button>
+        <button data-act="armory" class="nav-action"><img data-icon="forge" src="./assets/ui/glyphs/forge.png" alt=""><span>军械与强化</span></button>
+        <button data-act="journal" class="nav-action"><img data-icon="book" src="./assets/ui/glyphs/book.png" alt=""><span>航海日志</span></button>
+        <button data-act="settings" class="nav-action"><img data-icon="gear" src="./assets/ui/glyphs/gear.png" alt=""><span>设置</span></button>
+      </nav>
+    </div>
+    <div id="curse"><i></i><span><small>航海日志</small><b id="curseText">诅咒尚未解除</b></span></div>
+  </section>
+  <section id="play" aria-label="远征战斗" hidden>
+    <div class="hud"><div class="vitals"><div class="portrait"><img data-icon="crest" src="./assets/ui/glyphs/crest.png" alt=""></div><div class="meters"><div><b id="hpText"></b><small id="levelText"></small></div><div class="meter health"><i id="hpFill"></i></div><div class="meter xp"><i id="xpFill"></i></div></div></div><div class="room-title"><b id="roomName"></b><small id="roomDepth"></small></div><div class="run-count"><img data-icon="skull" src="./assets/ui/glyphs/skull.png" alt="击杀"><b id="kills">0</b><span id="runTime">00:00</span></div></div>
+    <div id="battleframe"><canvas id="arena" width="480" height="270" aria-label="实时俯视战斗场" role="img"></canvas><div id="roomIntro" aria-hidden="true"></div><div id="bossHud" hidden><span id="bossName"></span><div><i id="bossFill"></i></div></div></div>
+    <div class="field-footer"><span id="objective" role="status"></span><span id="cooldowns"></span></div>
+    <div id="touchpad"><div id="stick" aria-label="移动摇杆"><i></i></div><div id="touchActions"><button id="spec" aria-label="特殊攻击">绝技</button><button id="dodge" aria-label="翻滚">翻滚</button><button id="atk" aria-label="普通攻击">攻击</button><button id="use" aria-label="交互">交互</button></div></div>
+  </section>
+  <section id="layer" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"></div></section>
+  <div id="award" role="status" hidden></div>
+  <footer id="base"><div id="foot-controls"><kbd>↑</kbd><kbd>↓</kbd> 选择 <em></em><kbd>Enter</kbd> 确认</div><div class="save-state"><span class="save-mark"></span><span id="saveLabel">本地存档</span><i></i><span>v1.0</span></div></footer>
+  <div class="rim" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</main><input id="loadFile" type="file" accept="application/json,.json" hidden><noscript>请开启 JavaScript 以开始远征。</noscript>
+<script type="module" src="./js/main.js"></script></body></html>

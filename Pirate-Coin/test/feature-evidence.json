@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-07",
+  "browser": "QtWebEngine 5.15.2 / Chromium 83.0.4103.122，1280×760 离屏窗口",
+  "camp": {
+    "status": "passed",
+    "fixture": "独立测试存档，虚构已首胜、3 枚海盗币；通过游戏导入按钮及确认流程，不计为自然通关。",
+    "input": "原生鼠标完成菜单与战斗；滑杆与画质通过表单标准 input 事件提交。战斗断言只读，60 Hz 呈现时钟可步进。",
+    "trusted_mouse_down_before_reload": 49,
+    "weapons": {
+      "club": {
+        "normal": "sweep",
+        "special": "wheel",
+        "special_beats": 1,
+        "pause_resume": true
+      },
+      "twins": {
+        "normal": "jab",
+        "special": "cross",
+        "special_beats": 4,
+        "pause_resume": true
+      },
+      "saber": {
+        "normal": "cleave",
+        "special": "rush",
+        "special_beats": 2,
+        "pause_resume": true
+      }
+    },
+    "arena_css_pixels": [
+      958,
+      539
+    ],
+    "checks": [
+      "取消与确认导入；JSON 导出内容与存档匹配",
+      "双持花费 1 币，弯刀花费 2 币；切换装备免费，余额 0，历史累计 3",
+      "刷新恢复武器、成就、图鉴、音量与显示设置",
+      "普通攻击、绝技、暂停停表与恢复，三把武器分别验证",
+      "从日志回看首币凭证、触发 PNG 导出并解码",
+      "取消重置保留全部字段；确认后清除；刷新保持重置结果"
+    ],
+    "memento_download": {
+      "name": "pirate-coin-first.png",
+      "type": "image/png",
+      "size": [
+        900,
+        470
+      ],
+      "bytes": 427282,
+      "signature_hex": "89504e470d0a1a0a",
+      "scope": "验证下载交给浏览器时的真实 Blob；未操作系统保存对话框。"
+    },
+    "runtime_exceptions": 0,
+    "console_warnings_or_errors": 0,
+    "failed_asset_requests": 0
+  },
+  "offline": {
+    "status": "passed",
+    "file": "Pirate-Coin-Play.html",
+    "sha256": "042fd23e41b93d2502b5d53037a86398fe6c251bc399fb393649faa9e2a48138",
+    "method": "空目录中仅放该 HTML，用 file:// 打开。浏览器阻断 http、https、ws、wss，按真实时钟运行，从画布绘制中读取画面状态，键鼠驱动移动和攻击。",
+    "web_fonts_loaded": [
+      "TideSerif",
+      "TideSans"
+    ],
+    "cover_loaded": true,
+    "menu_icons_loaded": 5,
+    "combat": {
+      "time": "00:03",
+      "kills": 1,
+      "heroAttackFrames": 132,
+      "slashFrames": 58,
+      "sparkFrames": 18,
+      "mouseDown": 2,
+      "keys": 1,
+      "room": "沉帆回廊"
+    },
+    "restart": {
+      "runs": 2,
+      "deaths": 1
+    },
+    "requests_by_scheme": {
+      "file": 1,
+      "data": 69
+    },
+    "audio_gate": {
+      "method": "首次手势前，向可见菜单派发标准 visibilitychange 事件。",
+      "contexts_before_event": 0,
+      "contexts_after_event": 0,
+      "contexts_after_first_real_gesture": 1
+    },
+    "failed_requests": 0,
+    "runtime_exceptions": 0,
+    "console_warnings_or_errors": 0
+  }
+}

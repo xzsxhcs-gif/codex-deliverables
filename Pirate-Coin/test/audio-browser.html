@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海盗币 · 音频浏览器验收</title>
+<style>
+  html { color-scheme: dark; font: 105%/1.55 system-ui,sans-serif; background: #171715; color: #f2e8c9 }
+  body { max-width: 54rem; margin: 1.5rem auto; padding: 0 1rem }
+  button { font: inherit; padding: .55rem 1rem; cursor: pointer }
+  li { margin: .35rem 0; overflow-wrap: anywhere } .fail { color: #ffada0 }
+</style>
+<h1>音频浏览器验收</h1>
+<p>在仓库根目录运行 <code>npm run build</code> 和 <code>python -m http.server 8000</code>，浏览器打开 <code>/test/audio-browser.html</code>。点击开始并保持页面在前台，检查时会播放武器、金币和配乐声音。</p>
+<button id="start" disabled>准备中</button><ol id="log" aria-live="polite"></ol>
+<script type="module">
+const start = document.querySelector('#start');
+const log = document.querySelector('#log');
+const params = new URLSearchParams(location.search);
+// From a checkout served at its root, or temporarily copied into a build's QA directory.
+const entry = params.get('module') || '../dist/js/audio/sound.js';
+const row = (s, fail = false) => { const li = document.createElement('li'); li.textContent = s; li.className = fail ? 'fail' : ''; log.append(li); };
+const need = (condition, description) => { if (!condition) throw new Error(description); };
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function until(predicate, label, timeout = 3500) {
+  const t = performance.now();
+  while (!predicate()) { if (performance.now() - t > timeout) throw new Error(label); await wait(20); }
+}
+function analyzer(ctx, node) {
+  const out = ctx.createAnalyser(); out.fftSize = 512; out.smoothingTimeConstant = 0;
+  node.connect(out); return out;
+}
+async function energy(tap, length) {
+  const data = new Float32Array(tap.fftSize);
+  const t = performance.now(); let max = 0;
+  do {
+    tap.getFloatTimeDomainData(data);
+    for (const n of data) max = Math.max(max, Math.abs(n));
+    await wait(12);
+  } while (performance.now() - t < length);
+  return max;
+}
+function toneFile(hz) {
+  const rate = 16000, samples = 3200;
+  const header = new ArrayBuffer(44 + samples*2), view = new DataView(header);
+  const string = (at, str) => [...str].forEach((ch, i) => view.setUint8(at + i, ch.charCodeAt(0)));
+  string(0, 'RIFF'); view.setUint32(4, 36 + samples*2, true); string(8,'WAVE'); string(12,'fmt ');
+  view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true);
+  view.setUint32(24,rate,true); view.setUint32(28,rate*2,true); view.setUint16(32,2,true);
+  view.setUint16(34,16,true); string(36,'data'); view.setUint32(40,samples*2,true);
+  for (let i=0;i<samples;i++) view.setInt16(44+i*2,Math.round(9000*Math.sin(i*2*Math.PI*hz/rate)), true);
+  return URL.createObjectURL(new Blob([header], {type:'audio/wav'}));
+}
+async function prepare() {
+  const target = new URL(entry, location.href);
+  need(target.origin === location.origin, '请从同源生产构建加载音频模块');
+  const { Sound } = await import(target.href);
+  const sound = new Sound();
+  need(!sound.ctx, '在首次用户输入前创建了音频设备');
+  start.textContent = '开始音频测试'; start.disabled = false;
+  start.onclick = async () => {
+    start.disabled = true; log.textContent = ''; 
+    const [a,b] = [toneFile(220), toneFile(330)];
+    let fx, music, master, ctx; const errors = [];
+    const err = event => errors.push(String(event.error || event.reason || event.message));
+    window.addEventListener('error', err); window.addEventListener('unhandledrejection', err);
+    try {
+      sound.config(0,1,false); sound.theme('silent'); sound.unlock(); ctx = sound.ctx;
+      need(ctx, '当前浏览器没有可用的 AudioContext');
+      await until(() => ctx.state === 'running', '手势后 AudioContext 未运行');
+      fx = analyzer(ctx, sound.sfxBus); music = analyzer(ctx, sound.musicBus); master = analyzer(ctx, sound.master);
+      row('首个点击激活了真实 AudioContext，采样率 ' + ctx.sampleRate + ' Hz');
+      for (const event of ['menu','club','twins','saber','clubSpecial','twinsSpecial','saberSpecial','twinsBeat','saberBeat','hit','crit','hurt','dodge','death','chest','coin','phase','level','gun','enemySlash','pulse','bell','rest','warning','clear','fall','first']) {
+        sound.quiet('sfx'); await wait(90);
+        sound.play(event); const peak = await energy(fx,185);
+        need(peak>.0008, event+' 没有输出有效采样'); row(event + ' 峰值 ' + peak.toFixed(4));
+      }
+      sound.config(1, 0, false); await wait(200); sound.play('dodge');
+      need(await energy(fx,125)<.0008, '音效音量归零后仍有明显信号');
+      const tracks = {menu:{path:a,status:'ready'}, dungeon:{path:b,status:'ready'},
+        boss:{path:'data:audio/wav;base64,AA==',status:'ready'}, coin:{path:'ignored.mp3',status:'pending'}};
+      sound.setTracks(tracks, document.baseURI);
+      sound.theme('menu'); await until(() => sound.layers.current?.source?.loop, '首个外置音轨未解码循环');
+      await wait(975); need(await energy(music,100)>.02, '跨过 0.2 秒短样本后音乐没有继续循环');
+      const first = sound.layers.current; sound.theme('dungeon');
+      await until(() => sound.layers.current?.scene==='dungeon' && sound.layers.current?.source,'第二条外置曲未接管');
+      need(sound.layers.outgoing.has(first),'切场未留下上一轨执行交叉淡出');
+      await wait(150);
+      need(first.gain.gain.value>0 && sound.layers.current.gain.gain.value>0, '两曲没有重叠的淡化区间');
+      row('两个 WAV 循环已解码；实测两轨在交叉淡化窗口同时有正增益');
+      sound.theme('boss'); await until(()=>sound.layers.failed.size>0,'损坏音频未完成回退'); await wait(1050);
+      need(sound.layers.synthInput && await energy(music,320)>.001,'无外部 Boss 配乐且合成曲无信号');
+      const missing = new URL('intentionally-missing-score.fixture.mp3', document.baseURI).href;
+      sound.setTracks({...tracks, boss:{path:missing,status:'ready'}}, document.baseURI);
+      await until(()=>sound.layers.failed.has(missing), '缺失文件未完成回退', 8000);
+      need(sound.layers.synthInput,'缺失文件阻断了合成配乐');
+      sound.theme('coin'); await wait(1100);
+      need(sound.layers.synthInput && await energy(music,350)>.001,'等待提供的金币配乐缺少合成替补');
+      row('缺失文件、损坏数据和待提供状态均回退到合成曲');
+      sound.config(1,1,true); await wait(260); sound.play('coin');
+      need(await energy(master,120)<.0008, '总静音未生效');
+      sound.config(1,1,false); sound.suspend(); await until(() => ctx.state==='suspended','暂停未挂起音频设备');
+      sound.unlock(); await until(() => ctx.state==='running','恢复后没有启动音频设备');
+      window.dispatchEvent(new Event('blur')); await until(()=>ctx.state==='suspended','失焦未挂起音频设备');
+      row('音效音量、全局静音、暂停、恢复、失焦通过');
+      sound.dispose(); await until(() => ctx.state === 'closed','音频设备未释放'); await wait(100);
+      need(!errors.length,errors.join('\n')); row('全部通过'); document.title = 'PASS · 海盗币音频浏览器验收';
+    } catch (error) { row('失败 · '+String(error),true); document.title = 'FAIL · 海盗币音频浏览器验收'; }
+    finally {
+      sound.dispose(); fx?.disconnect(); music?.disconnect(); master?.disconnect();
+      URL.revokeObjectURL(a); URL.revokeObjectURL(b);
+      window.removeEventListener('error',err); window.removeEventListener('unhandledrejection',err);
+      start.textContent='再次测试'; start.disabled=false;
+    }
+  };
+}
+prepare().catch(error => row('无法载入生产音频模块 '+entry+' · '+String(error), true));
+</script>
+</html>

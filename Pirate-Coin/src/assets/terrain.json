@@ -1,0 +1,311 @@
+{
+  "terrain.procedural": {
+    "assetId": "ENV-00",
+    "name": "盐蚀地牢·种子场景",
+    "path": null,
+    "frame": [
+      480,
+      270
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "kind": "procedural",
+    "status": "temporary",
+    "priority": "P0",
+    "artDirection": "按种子绘制石拱门、铁棂窗、破旗、火盆、裂纹、盐潮和房间专属徽记。",
+    "renderer": "makeFloor",
+    "grid": [
+      1,
+      1
+    ],
+    "use": "默认房间背景",
+    "proceduralSource": "src/render/terrain.ts"
+  },
+  "terrain.floor": {
+    "assetId": "ENV-01",
+    "name": "盐蚀地牢·可替换地砖",
+    "path": "assets/tilesets/salt_floor.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "kind": "tileset",
+    "status": "pending",
+    "priority": "P1",
+    "artDirection": "中灰褐色湿石、左上微光，低对比接缝和少量盐渍。第 1 排从左到右是常用、次常用、少见、罕见的连续平铺地面变体，第 2 排是盐斑、浅裂纹、磨损和潮湿印迹。",
+    "size": [
+      128,
+      64
+    ],
+    "grid": [
+      4,
+      2
+    ],
+    "view": "顶视，墙面略可见",
+    "alpha": "第一排全不透明；第二排只保留局部纹理，支持全透明",
+    "tileSize": 32,
+    "layer": "floor",
+    "use": "可行走地面的像素纹理",
+    "fallback": "terrain.procedural"
+  },
+  "terrain.battle": {
+    "assetId": "ENV-02",
+    "name": "整房背景·战斗室",
+    "path": "assets/tilesets/room_battle.png",
+    "frame": [
+      480,
+      270
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "kind": "room",
+    "status": "pending",
+    "priority": "P3",
+    "artDirection": "盐蚀的装卸大厅，石板、铸铁边条、磨损罗盘。",
+    "size": [
+      480,
+      270
+    ],
+    "grid": [
+      1,
+      1
+    ],
+    "view": "顶视偏正面，北壁可见",
+    "alpha": "全不透明",
+    "layer": "floor",
+    "use": "可选择覆盖整张房间静态背景",
+    "fallback": "terrain.procedural",
+    "exitContact": [
+      240,
+      45
+    ],
+    "doorway": [
+      224,
+      11,
+      33,
+      29
+    ],
+    "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+  },
+  "terrain.elite": {
+    "assetId": "ENV-03",
+    "name": "整房背景·守卫厅",
+    "path": "assets/tilesets/room_elite.png",
+    "frame": [
+      480,
+      270
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "kind": "room",
+    "status": "pending",
+    "priority": "P3",
+    "artDirection": "赤褐石板、成对塔盾徽饰以及锚形刻纹。",
+    "size": [
+      480,
+      270
+    ],
+    "grid": [
+      1,
+      1
+    ],
+    "view": "顶视偏正面，北壁可见",
+    "alpha": "全不透明",
+    "layer": "floor",
+    "use": "可选择覆盖整张房间静态背景",
+    "fallback": "terrain.procedural",
+    "exitContact": [
+      240,
+      45
+    ],
+    "doorway": [
+      224,
+      11,
+      33,
+      29
+    ],
+    "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+  },
+  "terrain.treasure": {
+    "assetId": "ENV-04",
+    "name": "整房背景·私库",
+    "path": "assets/tilesets/room_treasure.png",
+    "frame": [
+      480,
+      270
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "kind": "room",
+    "status": "pending",
+    "priority": "P3",
+    "artDirection": "旧船板镶嵌、缆绳、磨损的铜色地面印记。",
+    "size": [
+      480,
+      270
+    ],
+    "grid": [
+      1,
+      1
+    ],
+    "view": "顶视偏正面，北壁可见",
+    "alpha": "全不透明",
+    "layer": "floor",
+    "use": "可选择覆盖整张房间静态背景",
+    "fallback": "terrain.procedural",
+    "exitContact": [
+      240,
+      45
+    ],
+    "doorway": [
+      224,
+      11,
+      33,
+      29
+    ],
+    "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+  },
+  "terrain.rest": {
+    "assetId": "ENV-05",
+    "name": "整房背景·避潮小堂",
+    "path": "assets/tilesets/room_rest.png",
+    "frame": [
+      480,
+      270
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "kind": "room",
+    "status": "pending",
+    "priority": "P3",
+    "artDirection": "湿绿灰石、浪纹徽记、一对小型铜灯。",
+    "size": [
+      480,
+      270
+    ],
+    "grid": [
+      1,
+      1
+    ],
+    "view": "顶视偏正面，北壁可见",
+    "alpha": "全不透明",
+    "layer": "floor",
+    "use": "可选择覆盖整张房间静态背景",
+    "fallback": "terrain.procedural",
+    "exitContact": [
+      240,
+      45
+    ],
+    "doorway": [
+      224,
+      11,
+      33,
+      29
+    ],
+    "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+  },
+  "terrain.boss": {
+    "assetId": "ENV-06",
+    "name": "整房背景·铸币王庭",
+    "path": "assets/tilesets/room_boss.png",
+    "frame": [
+      480,
+      270
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "kind": "room",
+    "status": "pending",
+    "priority": "P3",
+    "artDirection": "暗赭石、罗盘印台、王冠分尾帆旗。",
+    "size": [
+      480,
+      270
+    ],
+    "grid": [
+      1,
+      1
+    ],
+    "view": "顶视偏正面，北壁可见",
+    "alpha": "全不透明",
+    "layer": "floor",
+    "use": "可选择覆盖整张房间静态背景",
+    "fallback": "terrain.procedural",
+    "exitContact": [
+      240,
+      45
+    ],
+    "doorway": [
+      224,
+      11,
+      33,
+      29
+    ],
+    "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+  }
+}

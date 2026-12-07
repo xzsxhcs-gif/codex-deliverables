@@ -1,0 +1,553 @@
+{
+  "ui.crest": {
+    "path": "assets/ui/glyphs/crest.png",
+    "frame": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      32
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.wheel": {
+    "path": "assets/ui/glyphs/wheel.png",
+    "frame": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      32
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.blades": {
+    "path": "assets/ui/glyphs/blades.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.forge": {
+    "path": "assets/ui/glyphs/forge.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.book": {
+    "path": "assets/ui/glyphs/book.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.gear": {
+    "path": "assets/ui/glyphs/gear.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.sound": {
+    "path": "assets/ui/glyphs/sound.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.muted": {
+    "path": "assets/ui/glyphs/muted.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.fullscreen": {
+    "path": "assets/ui/glyphs/fullscreen.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.coin": {
+    "path": "assets/ui/glyphs/coin.png",
+    "frame": [
+      64,
+      64
+    ],
+    "anchor": [
+      32,
+      32
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.health": {
+    "path": "assets/ui/glyphs/health.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.bolt": {
+    "path": "assets/ui/glyphs/bolt.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.claw": {
+    "path": "assets/ui/glyphs/claw.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.flame": {
+    "path": "assets/ui/glyphs/flame.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.blood": {
+    "path": "assets/ui/glyphs/blood.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.boots": {
+    "path": "assets/ui/glyphs/boots.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.hourglass": {
+    "path": "assets/ui/glyphs/hourglass.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.heart": {
+    "path": "assets/ui/glyphs/heart.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.guard": {
+    "path": "assets/ui/glyphs/guard.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.target": {
+    "path": "assets/ui/glyphs/target.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.feather": {
+    "path": "assets/ui/glyphs/feather.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.skull": {
+    "path": "assets/ui/glyphs/skull.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.anchor": {
+    "path": "assets/ui/glyphs/anchor.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.chest": {
+    "path": "assets/ui/glyphs/chest.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.roll": {
+    "path": "assets/ui/glyphs/roll.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.star": {
+    "path": "assets/ui/glyphs/star.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.key": {
+    "path": "assets/ui/glyphs/key.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.close": {
+    "path": "assets/ui/glyphs/close.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "ui.back": {
+    "path": "assets/ui/glyphs/back.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "menu": { "name": "the_coinless", "path": "assets/audio/music/the_coinless.mp3", "status": "pending", "loop": true },
+  "dungeon": { "name": "beneath_the_salt", "path": "assets/audio/music/beneath_the_salt.mp3", "status": "pending", "loop": true },
+  "boss": { "name": "the_gilded_tyrant", "path": "assets/audio/music/the_gilded_tyrant.mp3", "status": "pending", "loop": true },
+  "coin": { "name": "a_single_coin", "path": "assets/audio/music/a_single_coin.mp3", "status": "pending", "loop": true }
+}

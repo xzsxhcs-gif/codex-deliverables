@@ -1,0 +1,793 @@
+{
+  "date": "2026-12-07",
+  "build_digest": {
+    "algorithm": "sha256(path + nul + sha256(file bytes) for each sorted relative dist path)",
+    "hash": "8a7bca37cecbf992bf8b9011fcf166e35f6ad20d8855d0b8ca02cdd574b3180c"
+  },
+  "method": "QtWebEngine 5.15.2 (Chromium 83.0.4103.122), native Qt keyboard/mouse or multi-contact touch events, application entry at /expedition/. Each case used a fresh origin and a random run. The 60 Hz presentation clock was stepped; the player started with a club and no permanent upgrades.",
+  "cases": [
+    {
+      "mode": "desktop",
+      "ok": true,
+      "viewport": {
+        "w": 1280,
+        "h": 760,
+        "d": 1,
+        "width": 1280,
+        "height": 760
+      },
+      "rooms": [
+        [
+          0,
+          "battle",
+          0.1,
+          100
+        ],
+        [
+          1,
+          "battle",
+          15.1,
+          100
+        ],
+        [
+          2,
+          "treasure",
+          44.8,
+          100
+        ],
+        [
+          3,
+          "battle",
+          46.9,
+          100
+        ],
+        [
+          4,
+          "elite",
+          83.0,
+          100
+        ],
+        [
+          5,
+          "rest",
+          128.0,
+          100
+        ],
+        [
+          6,
+          "elite",
+          130.0,
+          100
+        ],
+        [
+          7,
+          "battle",
+          177.7,
+          100
+        ],
+        [
+          8,
+          "battle",
+          223.5,
+          100
+        ],
+        [
+          9,
+          "boss",
+          268.7,
+          100
+        ]
+      ],
+      "room_count": 10,
+      "outcome": "won",
+      "secs": 279.7,
+      "kills": 105,
+      "boss_damage": 16,
+      "hp": 88,
+      "upgrades": [
+        "leech",
+        "fire",
+        "fire",
+        "reach",
+        "power",
+        "power",
+        "haste",
+        "crit",
+        "fire",
+        "power",
+        "leech",
+        "bleed",
+        "salt"
+      ],
+      "attacks": [
+        "boar:charge",
+        "boss:ring",
+        "boss:swing",
+        "guard:slam",
+        "gunner:shot",
+        "mimic:bite"
+      ],
+      "boss_phases": [
+        1,
+        2
+      ],
+      "enemy_kinds": [
+        "boar",
+        "boss",
+        "guard",
+        "gunner",
+        "mimic",
+        "skeleton"
+      ],
+      "audio_states": [
+        "running"
+      ],
+      "evidence": {
+        "touch": 0,
+        "mouse": 47,
+        "keys": 670,
+        "maxTouches": 0
+      },
+      "memorial_png": {
+        "w": 900,
+        "h": 470,
+        "png": true
+      },
+      "camp_balance": "1",
+      "paint_colors": 426,
+      "asset_requests": 72,
+      "errors": [],
+      "http_errors": [],
+      "geometry": {
+        "#arena": {
+          "x": 161,
+          "y": 124.5625,
+          "w": 958,
+          "h": 538.875,
+          "visible": true,
+          "hit": true
+        },
+        "#stick": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "visible": false,
+          "hit": false
+        },
+        "#atk": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "visible": false,
+          "hit": false
+        },
+        "#spec": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "visible": false,
+          "hit": false
+        },
+        "#dodge": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "visible": false,
+          "hit": false
+        },
+        "#use": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "visible": false,
+          "hit": false
+        }
+      },
+      "saved": {
+        "version": 1,
+        "coins": 1,
+        "total": 1,
+        "wins": 1,
+        "deaths": 0,
+        "best": 279,
+        "badges": [
+          "anger",
+          "first"
+        ]
+      },
+      "earned_before_reload_equals_after_reload": true
+    },
+    {
+      "mode": "touch",
+      "ok": true,
+      "viewport": {
+        "w": 844,
+        "h": 390,
+        "d": 2,
+        "width": 844,
+        "height": 390
+      },
+      "rooms": [
+        [
+          0,
+          "battle",
+          0.1,
+          100
+        ],
+        [
+          1,
+          "battle",
+          15.2,
+          100
+        ],
+        [
+          2,
+          "rest",
+          46.0,
+          94
+        ],
+        [
+          3,
+          "battle",
+          48.1,
+          100
+        ],
+        [
+          4,
+          "elite",
+          78.5,
+          100
+        ],
+        [
+          5,
+          "treasure",
+          124.7,
+          91
+        ],
+        [
+          6,
+          "elite",
+          127.0,
+          91
+        ],
+        [
+          7,
+          "battle",
+          176.2,
+          112
+        ],
+        [
+          8,
+          "battle",
+          223.0,
+          112
+        ],
+        [
+          9,
+          "boss",
+          263.8,
+          112
+        ]
+      ],
+      "room_count": 10,
+      "outcome": "won",
+      "secs": 274.1,
+      "kills": 105,
+      "boss_damage": 16,
+      "hp": 96,
+      "upgrades": [
+        "haste",
+        "haste",
+        "power",
+        "haste",
+        "crit",
+        "reach",
+        "fire",
+        "fire",
+        "power",
+        "heart",
+        "power",
+        "speed",
+        "haste"
+      ],
+      "attacks": [
+        "boar:charge",
+        "boss:ring",
+        "boss:swing",
+        "guard:slam",
+        "gunner:shot",
+        "mimic:bite",
+        "skeleton:swing"
+      ],
+      "boss_phases": [
+        1,
+        2
+      ],
+      "enemy_kinds": [
+        "boar",
+        "boss",
+        "guard",
+        "gunner",
+        "mimic",
+        "skeleton"
+      ],
+      "audio_states": [
+        "running"
+      ],
+      "evidence": {
+        "touch": 1245,
+        "mouse": 0,
+        "keys": 0,
+        "maxTouches": 3
+      },
+      "memorial_png": {
+        "w": 900,
+        "h": 470,
+        "png": true
+      },
+      "camp_balance": "1",
+      "paint_colors": 408,
+      "asset_requests": 72,
+      "errors": [],
+      "http_errors": [],
+      "geometry": {
+        "#arena": {
+          "x": 182,
+          "y": 69.5,
+          "w": 480,
+          "h": 270,
+          "visible": true,
+          "hit": true
+        },
+        "#stick": {
+          "x": 16,
+          "y": 281,
+          "w": 72,
+          "h": 72,
+          "visible": true,
+          "hit": true
+        },
+        "#atk": {
+          "x": 734,
+          "y": 319,
+          "w": 45,
+          "h": 34,
+          "visible": true,
+          "hit": true
+        },
+        "#spec": {
+          "x": 734,
+          "y": 281,
+          "w": 45,
+          "h": 34,
+          "visible": true,
+          "hit": true
+        },
+        "#dodge": {
+          "x": 783,
+          "y": 281,
+          "w": 45,
+          "h": 34,
+          "visible": true,
+          "hit": true
+        },
+        "#use": {
+          "x": 783,
+          "y": 319,
+          "w": 45,
+          "h": 34,
+          "visible": true,
+          "hit": true
+        }
+      },
+      "saved": {
+        "version": 1,
+        "coins": 1,
+        "total": 1,
+        "wins": 1,
+        "deaths": 0,
+        "best": 274,
+        "badges": [
+          "anger",
+          "first"
+        ]
+      },
+      "earned_before_reload_equals_after_reload": true
+    },
+    {
+      "mode": "portrait",
+      "ok": true,
+      "viewport": {
+        "w": 390,
+        "h": 844,
+        "d": 2,
+        "width": 390,
+        "height": 844
+      },
+      "rooms": [
+        [
+          0,
+          "battle",
+          0.1,
+          100
+        ],
+        [
+          1,
+          "battle",
+          12.1,
+          100
+        ],
+        [
+          2,
+          "treasure",
+          40.0,
+          100
+        ],
+        [
+          3,
+          "battle",
+          42.2,
+          112
+        ],
+        [
+          4,
+          "elite",
+          74.7,
+          112
+        ],
+        [
+          5,
+          "rest",
+          117.2,
+          87
+        ],
+        [
+          6,
+          "elite",
+          119.2,
+          112
+        ],
+        [
+          7,
+          "battle",
+          162.3,
+          93
+        ],
+        [
+          8,
+          "battle",
+          206.9,
+          83
+        ],
+        [
+          9,
+          "boss",
+          249.4,
+          86
+        ]
+      ],
+      "room_count": 10,
+      "outcome": "won",
+      "secs": 260.6,
+      "kills": 105,
+      "boss_damage": 16,
+      "hp": 70,
+      "upgrades": [
+        "haste",
+        "fire",
+        "reach",
+        "heart",
+        "fire",
+        "power",
+        "push",
+        "reach",
+        "haste",
+        "power",
+        "crit",
+        "push",
+        "power"
+      ],
+      "attacks": [
+        "boar:charge",
+        "boss:ring",
+        "boss:swing",
+        "guard:slam",
+        "gunner:shot",
+        "mimic:bite"
+      ],
+      "boss_phases": [
+        1,
+        2
+      ],
+      "enemy_kinds": [
+        "boar",
+        "boss",
+        "guard",
+        "gunner",
+        "mimic",
+        "skeleton"
+      ],
+      "audio_states": [
+        "running"
+      ],
+      "evidence": {
+        "touch": 1241,
+        "mouse": 0,
+        "keys": 0,
+        "maxTouches": 3
+      },
+      "memorial_png": {
+        "w": 900,
+        "h": 470,
+        "png": true
+      },
+      "camp_balance": "1",
+      "paint_colors": 439,
+      "asset_requests": 72,
+      "errors": [],
+      "http_errors": [],
+      "geometry": {
+        "#arena": {
+          "x": 12,
+          "y": 272.5625,
+          "w": 366,
+          "h": 205.875,
+          "visible": true,
+          "hit": true
+        },
+        "#stick": {
+          "x": 22,
+          "y": 554.9375,
+          "w": 82,
+          "h": 82,
+          "visible": true,
+          "hit": true
+        },
+        "#atk": {
+          "x": 259,
+          "y": 598.4375,
+          "w": 52,
+          "h": 41,
+          "visible": true,
+          "hit": true
+        },
+        "#spec": {
+          "x": 259,
+          "y": 552.4375,
+          "w": 52,
+          "h": 41,
+          "visible": true,
+          "hit": true
+        },
+        "#dodge": {
+          "x": 316,
+          "y": 552.4375,
+          "w": 52,
+          "h": 41,
+          "visible": true,
+          "hit": true
+        },
+        "#use": {
+          "x": 316,
+          "y": 598.4375,
+          "w": 52,
+          "h": 41,
+          "visible": true,
+          "hit": true
+        }
+      },
+      "saved": {
+        "version": 1,
+        "coins": 1,
+        "total": 1,
+        "wins": 1,
+        "deaths": 0,
+        "best": 260,
+        "badges": [
+          "anger",
+          "first"
+        ]
+      },
+      "earned_before_reload_equals_after_reload": true
+    }
+  ],
+  "web_audio": {
+    "mode": "audio",
+    "target": "QtWebEngine, offscreen",
+    "rooms": [],
+    "upgrades": [],
+    "attacks": [],
+    "boss_phases": [],
+    "enemy_kinds": [],
+    "http_errors": [
+      [
+        "/expedition/test/intentionally-missing-score.fixture.mp3",
+        404
+      ]
+    ],
+    "native_user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.15.2 Chrome/83.0.4103.122 Safari/537.36",
+    "audio_log": "首个点击激活了真实 AudioContext，采样率 44100 Hz\nmenu 峰值 0.0748\nclub 峰值 0.2312\ntwins 峰值 0.1777\nsaber 峰值 0.0875\nclubSpecial 峰值 0.3784\ntwinsSpecial 峰值 0.1998\nsaberSpecial 峰值 0.2188\ntwinsBeat 峰值 0.1386\nsaberBeat 峰值 0.1582\nhit 峰值 0.3486\ncrit 峰值 0.3433\nhurt 峰值 0.3142\ndodge 峰值 0.1688\ndeath 峰值 0.2506\nchest 峰值 0.2041\ncoin 峰值 0.2385\nphase 峰值 0.3039\nlevel 峰值 0.1432\ngun 峰值 0.3143\nenemySlash 峰值 0.1097\npulse 峰值 0.2110\nbell 峰值 0.2842\nrest 峰值 0.2027\nwarning 峰值 0.1194\nclear 峰值 0.1836\nfall 峰值 0.2142\nfirst 峰值 0.2979\n两个 WAV 循环已解码；实测两轨在交叉淡化窗口同时有正增益\n缺失文件、损坏数据和待提供状态均回退到合成曲\n音效音量、全局静音、暂停、恢复、失焦通过\n全部通过",
+    "ok": true,
+    "errors": [],
+    "console": [],
+    "asset_requests": 5
+  },
+  "limits": [
+    "No physical Windows, Android or iOS device or Safari was available.",
+    "Synthetic room play is skilled and spends no deliberation time at upgrades.",
+    "The isolated static origin tests subdirectory resolution, not external hosting reachability."
+  ],
+  "native_framerate": {
+    "mode": "frames",
+    "target": "QtWebEngine, offscreen",
+    "rooms": [],
+    "upgrades": [],
+    "attacks": [],
+    "boss_phases": [],
+    "enemy_kinds": [],
+    "http_errors": [],
+    "native_user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.15.2 Chrome/83.0.4103.122 Safari/537.36",
+    "pre_gesture_audio": {
+      "initial": {
+        "created": false,
+        "state": null,
+        "activated": false
+      },
+      "after_return": {
+        "created": false,
+        "state": null,
+        "activated": false
+      },
+      "visibility_events": [
+        {
+          "hidden": true,
+          "trusted": true
+        },
+        {
+          "hidden": false,
+          "trusted": true
+        }
+      ],
+      "after_start": {
+        "created": true,
+        "state": "running",
+        "activated": true
+      }
+    },
+    "pause_seconds_delta": 0.0,
+    "frame_intervals": {
+      "count": 595,
+      "wall_seconds": 10.09,
+      "median_ms": 16.67,
+      "p95_ms": 16.67,
+      "longest_ms": 50.0,
+      "mean_fps": 59.1
+    },
+    "time_advanced": 10.17,
+    "observed_kills": 2,
+    "viewport": {
+      "w": 844,
+      "h": 390,
+      "d": 2
+    },
+    "ok": true,
+    "errors": [],
+    "console": [],
+    "asset_requests": 72
+  },
+  "idle_skeleton_defeat": {
+    "mode": "defeat",
+    "target": "QtWebEngine, offscreen",
+    "rooms": [],
+    "upgrades": [],
+    "attacks": [],
+    "boss_phases": [],
+    "enemy_kinds": [],
+    "http_errors": [],
+    "native_user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.15.2 Chrome/83.0.4103.122 Safari/537.36",
+    "observed_fall_animation": true,
+    "defeat": {
+      "hp": 0,
+      "room": 0,
+      "time": 20.65,
+      "seen_enemies": [
+        "skeleton"
+      ],
+      "damage_events": [
+        {
+          "time": 7.45,
+          "remaining_hp": 90
+        },
+        {
+          "time": 8.92,
+          "remaining_hp": 80
+        },
+        {
+          "time": 10.37,
+          "remaining_hp": 70
+        },
+        {
+          "time": 11.83,
+          "remaining_hp": 60
+        },
+        {
+          "time": 13.43,
+          "remaining_hp": 50
+        },
+        {
+          "time": 14.9,
+          "remaining_hp": 40
+        },
+        {
+          "time": 16.37,
+          "remaining_hp": 30
+        },
+        {
+          "time": 17.83,
+          "remaining_hp": 20
+        },
+        {
+          "time": 19.3,
+          "remaining_hp": 10
+        },
+        {
+          "time": 20.65,
+          "remaining_hp": 0
+        }
+      ],
+      "kills": 0,
+      "results_text": "远征失利\n\n潮水收回了甲板上的脚印。营地的火还亮着。\n\n1 / 10\n抵达房间\n0\n击败敌人\n00:20\n远征用时\n0\n所得海盗币\n再次远征\n返回营地",
+      "achievement_text": "成就解锁\n一贫如洗",
+      "runs": 1,
+      "deaths": 1,
+      "badges": [
+        "loss"
+      ],
+      "coins": 0,
+      "first": null
+    },
+    "restarted": {
+      "mode": "fight",
+      "room": 0,
+      "hp": 100,
+      "runs": 2,
+      "deaths": 1,
+      "awards": [
+        "loss"
+      ]
+    },
+    "ok": true,
+    "errors": [],
+    "console": [],
+    "asset_requests": 72
+  },
+  "prior_tuning_sample": [
+    {
+      "mode": "desktop",
+      "secs": 286.6,
+      "kills": 100,
+      "boss_damage": 0,
+      "ok": true
+    },
+    {
+      "mode": "touch",
+      "secs": 273.6,
+      "kills": 100,
+      "boss_damage": 32,
+      "ok": true
+    },
+    {
+      "mode": "portrait",
+      "secs": 303.1,
+      "kills": 105,
+      "boss_damage": 48,
+      "ok": true
+    }
+  ],
+  "unit_tests_passed": 15
+}

@@ -1,0 +1,1586 @@
+{
+  "version": 1,
+  "images": {
+    "ui.cover": {
+      "assetId": "UI-00",
+      "name": "盐蚀港主视觉",
+      "kind": "illustration",
+      "path": "assets/ui/salt-harbor.webp",
+      "frame": [
+        1672,
+        941
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "scale": 1,
+      "status": "temporary",
+      "priority": "P3",
+      "use": "港口主菜单背景，独立创作的横幅插画",
+      "alpha": "全不透明"
+    },
+    "hero": {
+      "scale": 1,
+      "path": "assets/characters/baguette/hero.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        43
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 5
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10
+        },
+        "attack": {
+          "row": 2,
+          "frames": 5,
+          "fps": 12
+        },
+        "hurt": {
+          "row": 3,
+          "frames": 2,
+          "fps": 10
+        },
+        "death": {
+          "row": 4,
+          "frames": 5,
+          "fps": 8
+        },
+        "roll": {
+          "row": 5,
+          "frames": 6,
+          "fps": 18
+        }
+      },
+      "status": "temporary",
+      "mount": [
+        30,
+        30
+      ]
+    },
+    "skeleton": {
+      "scale": 1,
+      "path": "assets/enemies/skeleton.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        43
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 5
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10
+        },
+        "attack": {
+          "row": 2,
+          "frames": 5,
+          "fps": 12
+        },
+        "hurt": {
+          "row": 3,
+          "frames": 2,
+          "fps": 10
+        },
+        "death": {
+          "row": 4,
+          "frames": 5,
+          "fps": 8
+        }
+      },
+      "status": "temporary"
+    },
+    "gunner": {
+      "scale": 1,
+      "path": "assets/enemies/gunner.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        43
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 5
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10
+        },
+        "attack": {
+          "row": 2,
+          "frames": 5,
+          "fps": 12
+        },
+        "hurt": {
+          "row": 3,
+          "frames": 2,
+          "fps": 10
+        },
+        "death": {
+          "row": 4,
+          "frames": 5,
+          "fps": 8
+        }
+      },
+      "status": "temporary"
+    },
+    "boar": {
+      "scale": 1,
+      "path": "assets/enemies/boar.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        43
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 5
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10
+        },
+        "attack": {
+          "row": 2,
+          "frames": 5,
+          "fps": 12
+        },
+        "hurt": {
+          "row": 3,
+          "frames": 2,
+          "fps": 10
+        },
+        "death": {
+          "row": 4,
+          "frames": 5,
+          "fps": 8
+        }
+      },
+      "status": "temporary"
+    },
+    "guard": {
+      "scale": 1,
+      "path": "assets/enemies/guard.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        43
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 5
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10
+        },
+        "attack": {
+          "row": 2,
+          "frames": 5,
+          "fps": 12
+        },
+        "hurt": {
+          "row": 3,
+          "frames": 2,
+          "fps": 10
+        },
+        "death": {
+          "row": 4,
+          "frames": 5,
+          "fps": 8
+        }
+      },
+      "status": "temporary"
+    },
+    "mimic": {
+      "scale": 1,
+      "path": "assets/enemies/mimic.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        43
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 5
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10
+        },
+        "attack": {
+          "row": 2,
+          "frames": 5,
+          "fps": 12
+        },
+        "hurt": {
+          "row": 3,
+          "frames": 2,
+          "fps": 10
+        },
+        "death": {
+          "row": 4,
+          "frames": 5,
+          "fps": 8
+        }
+      },
+      "status": "temporary"
+    },
+    "boss": {
+      "scale": 1,
+      "path": "assets/bosses/guardian.png",
+      "frame": [
+        80,
+        80
+      ],
+      "anchor": [
+        40,
+        71
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 5
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10
+        },
+        "attack": {
+          "row": 2,
+          "frames": 5,
+          "fps": 12
+        },
+        "hurt": {
+          "row": 3,
+          "frames": 2,
+          "fps": 10
+        },
+        "death": {
+          "row": 4,
+          "frames": 5,
+          "fps": 8
+        }
+      },
+      "status": "temporary"
+    },
+    "boss2": {
+      "scale": 1,
+      "path": "assets/bosses/guardian-awakened.png",
+      "frame": [
+        80,
+        80
+      ],
+      "anchor": [
+        40,
+        71
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 5
+        },
+        "walk": {
+          "row": 1,
+          "frames": 8,
+          "fps": 10
+        },
+        "attack": {
+          "row": 2,
+          "frames": 5,
+          "fps": 12
+        },
+        "hurt": {
+          "row": 3,
+          "frames": 2,
+          "fps": 10
+        },
+        "death": {
+          "row": 4,
+          "frames": 5,
+          "fps": 8
+        }
+      },
+      "status": "temporary"
+    },
+    "club": {
+      "scale": 1,
+      "path": "assets/weapons/club.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary",
+      "grip": [
+        6,
+        25
+      ],
+      "tip": [
+        28,
+        3
+      ]
+    },
+    "twins": {
+      "scale": 1,
+      "path": "assets/weapons/twins.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary",
+      "grip": [
+        6,
+        22
+      ],
+      "tip": [
+        28,
+        3
+      ]
+    },
+    "saber": {
+      "scale": 1,
+      "path": "assets/weapons/saber.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary",
+      "grip": [
+        6,
+        25
+      ],
+      "tip": [
+        28,
+        3
+      ]
+    },
+    "shrine": {
+      "scale": 1,
+      "path": "assets/props/shrine.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        41
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 4,
+          "fps": 7
+        }
+      },
+      "status": "temporary"
+    },
+    "barrel": {
+      "scale": 1,
+      "path": "assets/props/barrel.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        41
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "crate": {
+      "scale": 1,
+      "path": "assets/props/crate.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        41
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "pillar": {
+      "scale": 1,
+      "path": "assets/props/pillar.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        41
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "chest": {
+      "scale": 1,
+      "path": "assets/props/chest.png",
+      "frame": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        41
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        },
+        "opening": {
+          "row": 1,
+          "frames": 4,
+          "fps": 8
+        },
+        "open": {
+          "row": 2,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "coin": {
+      "scale": 1,
+      "path": "assets/items/coin.png",
+      "frame": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        20
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 8,
+          "fps": 9
+        }
+      },
+      "status": "temporary"
+    },
+    "firstCoin": {
+      "scale": 1,
+      "path": "assets/items/first-coin.png",
+      "frame": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "slash": {
+      "scale": 1,
+      "path": "assets/effects/slash.png",
+      "frame": [
+        44,
+        32
+      ],
+      "anchor": [
+        22,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 5,
+          "fps": 17
+        }
+      },
+      "status": "temporary"
+    },
+    "spark": {
+      "scale": 1,
+      "path": "assets/effects/spark.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 5,
+          "fps": 17
+        }
+      },
+      "status": "temporary"
+    },
+    "dust": {
+      "scale": 1,
+      "path": "assets/effects/dust.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 5,
+          "fps": 17
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.crest": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/crest.png",
+      "frame": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.wheel": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/wheel.png",
+      "frame": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.blades": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/blades.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.forge": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/forge.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.book": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/book.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.gear": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/gear.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.sound": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/sound.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.muted": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/muted.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.fullscreen": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/fullscreen.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.coin": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/coin.png",
+      "frame": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.health": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/health.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.bolt": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/bolt.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.claw": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/claw.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.flame": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/flame.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.blood": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/blood.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.boots": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/boots.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.hourglass": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/hourglass.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.heart": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/heart.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.guard": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/guard.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.target": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/target.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.feather": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/feather.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.skull": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/skull.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.anchor": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/anchor.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.chest": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/chest.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.roll": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/roll.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.star": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/star.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.key": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/key.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.close": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/close.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "ui.back": {
+      "scale": 1,
+      "path": "assets/ui/glyphs/back.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "status": "temporary"
+    },
+    "terrain.procedural": {
+      "scale": 1,
+      "assetId": "ENV-00",
+      "name": "盐蚀地牢·种子场景",
+      "path": null,
+      "frame": [
+        480,
+        270
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "kind": "procedural",
+      "status": "temporary",
+      "priority": "P0",
+      "artDirection": "按种子绘制石拱门、铁棂窗、破旗、火盆、裂纹、盐潮和房间专属徽记。",
+      "renderer": "makeFloor",
+      "grid": [
+        1,
+        1
+      ],
+      "use": "默认房间背景",
+      "proceduralSource": "src/render/terrain.ts"
+    },
+    "terrain.floor": {
+      "scale": 1,
+      "assetId": "ENV-01",
+      "name": "盐蚀地牢·可替换地砖",
+      "path": "assets/tilesets/salt_floor.png",
+      "frame": [
+        32,
+        32
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "kind": "tileset",
+      "status": "pending",
+      "priority": "P1",
+      "artDirection": "中灰褐色湿石、左上微光，低对比接缝和少量盐渍。第 1 排从左到右是常用、次常用、少见、罕见的连续平铺地面变体，第 2 排是盐斑、浅裂纹、磨损和潮湿印迹。",
+      "size": [
+        128,
+        64
+      ],
+      "grid": [
+        4,
+        2
+      ],
+      "view": "顶视，墙面略可见",
+      "alpha": "第一排全不透明；第二排只保留局部纹理，支持全透明",
+      "tileSize": 32,
+      "layer": "floor",
+      "use": "可行走地面的像素纹理",
+      "fallback": "terrain.procedural"
+    },
+    "terrain.battle": {
+      "scale": 1,
+      "assetId": "ENV-02",
+      "name": "整房背景·战斗室",
+      "path": "assets/tilesets/room_battle.png",
+      "frame": [
+        480,
+        270
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "kind": "room",
+      "status": "pending",
+      "priority": "P3",
+      "artDirection": "盐蚀的装卸大厅，石板、铸铁边条、磨损罗盘。",
+      "size": [
+        480,
+        270
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "view": "顶视偏正面，北壁可见",
+      "alpha": "全不透明",
+      "layer": "floor",
+      "use": "可选择覆盖整张房间静态背景",
+      "fallback": "terrain.procedural",
+      "exitContact": [
+        240,
+        45
+      ],
+      "doorway": [
+        224,
+        11,
+        33,
+        29
+      ],
+      "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+    },
+    "terrain.elite": {
+      "scale": 1,
+      "assetId": "ENV-03",
+      "name": "整房背景·守卫厅",
+      "path": "assets/tilesets/room_elite.png",
+      "frame": [
+        480,
+        270
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "kind": "room",
+      "status": "pending",
+      "priority": "P3",
+      "artDirection": "赤褐石板、成对塔盾徽饰以及锚形刻纹。",
+      "size": [
+        480,
+        270
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "view": "顶视偏正面，北壁可见",
+      "alpha": "全不透明",
+      "layer": "floor",
+      "use": "可选择覆盖整张房间静态背景",
+      "fallback": "terrain.procedural",
+      "exitContact": [
+        240,
+        45
+      ],
+      "doorway": [
+        224,
+        11,
+        33,
+        29
+      ],
+      "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+    },
+    "terrain.treasure": {
+      "scale": 1,
+      "assetId": "ENV-04",
+      "name": "整房背景·私库",
+      "path": "assets/tilesets/room_treasure.png",
+      "frame": [
+        480,
+        270
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "kind": "room",
+      "status": "pending",
+      "priority": "P3",
+      "artDirection": "旧船板镶嵌、缆绳、磨损的铜色地面印记。",
+      "size": [
+        480,
+        270
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "view": "顶视偏正面，北壁可见",
+      "alpha": "全不透明",
+      "layer": "floor",
+      "use": "可选择覆盖整张房间静态背景",
+      "fallback": "terrain.procedural",
+      "exitContact": [
+        240,
+        45
+      ],
+      "doorway": [
+        224,
+        11,
+        33,
+        29
+      ],
+      "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+    },
+    "terrain.rest": {
+      "scale": 1,
+      "assetId": "ENV-05",
+      "name": "整房背景·避潮小堂",
+      "path": "assets/tilesets/room_rest.png",
+      "frame": [
+        480,
+        270
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "kind": "room",
+      "status": "pending",
+      "priority": "P3",
+      "artDirection": "湿绿灰石、浪纹徽记、一对小型铜灯。",
+      "size": [
+        480,
+        270
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "view": "顶视偏正面，北壁可见",
+      "alpha": "全不透明",
+      "layer": "floor",
+      "use": "可选择覆盖整张房间静态背景",
+      "fallback": "terrain.procedural",
+      "exitContact": [
+        240,
+        45
+      ],
+      "doorway": [
+        224,
+        11,
+        33,
+        29
+      ],
+      "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+    },
+    "terrain.boss": {
+      "scale": 1,
+      "assetId": "ENV-06",
+      "name": "整房背景·铸币王庭",
+      "path": "assets/tilesets/room_boss.png",
+      "frame": [
+        480,
+        270
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": 1,
+          "fps": 1
+        }
+      },
+      "kind": "room",
+      "status": "pending",
+      "priority": "P3",
+      "artDirection": "暗赭石、罗盘印台、王冠分尾帆旗。",
+      "size": [
+        480,
+        270
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "view": "顶视偏正面，北壁可见",
+      "alpha": "全不透明",
+      "layer": "floor",
+      "use": "可选择覆盖整张房间静态背景",
+      "fallback": "terrain.procedural",
+      "exitContact": [
+        240,
+        45
+      ],
+      "doorway": [
+        224,
+        11,
+        33,
+        29
+      ],
+      "paintRule": "暂留北门洞的空隙；门扇、敌人、箱子、交互物、特效和 HUD 独立绘制。"
+    }
+  },
+  "music": {
+    "menu": {
+      "name": "the_coinless",
+      "path": "assets/audio/music/the_coinless.mp3",
+      "status": "pending",
+      "loop": true
+    },
+    "dungeon": {
+      "name": "beneath_the_salt",
+      "path": "assets/audio/music/beneath_the_salt.mp3",
+      "status": "pending",
+      "loop": true
+    },
+    "boss": {
+      "name": "the_gilded_tyrant",
+      "path": "assets/audio/music/the_gilded_tyrant.mp3",
+      "status": "pending",
+      "loop": true
+    },
+    "coin": {
+      "name": "a_single_coin",
+      "path": "assets/audio/music/a_single_coin.mp3",
+      "status": "pending",
+      "loop": true
+    }
+  },
+  "reference": [
+    {
+      "path": "assets/reference/concept-board.png",
+      "usage": "development-only"
+    }
+  ]
+}

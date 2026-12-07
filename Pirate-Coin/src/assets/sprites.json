@@ -1,0 +1,604 @@
+{
+  "hero": {
+    "path": "assets/characters/baguette/hero.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      43
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 4,
+        "fps": 5
+      },
+      "walk": {
+        "row": 1,
+        "frames": 8,
+        "fps": 10
+      },
+      "attack": {
+        "row": 2,
+        "frames": 5,
+        "fps": 12
+      },
+      "hurt": {
+        "row": 3,
+        "frames": 2,
+        "fps": 10
+      },
+      "death": {
+        "row": 4,
+        "frames": 5,
+        "fps": 8
+      },
+      "roll": {
+        "row": 5,
+        "frames": 6,
+        "fps": 18
+      }
+    },
+    "status": "temporary",
+    "mount": [
+      30,
+      30
+    ]
+  },
+  "skeleton": {
+    "path": "assets/enemies/skeleton.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      43
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 4,
+        "fps": 5
+      },
+      "walk": {
+        "row": 1,
+        "frames": 8,
+        "fps": 10
+      },
+      "attack": {
+        "row": 2,
+        "frames": 5,
+        "fps": 12
+      },
+      "hurt": {
+        "row": 3,
+        "frames": 2,
+        "fps": 10
+      },
+      "death": {
+        "row": 4,
+        "frames": 5,
+        "fps": 8
+      }
+    },
+    "status": "temporary"
+  },
+  "gunner": {
+    "path": "assets/enemies/gunner.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      43
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 4,
+        "fps": 5
+      },
+      "walk": {
+        "row": 1,
+        "frames": 8,
+        "fps": 10
+      },
+      "attack": {
+        "row": 2,
+        "frames": 5,
+        "fps": 12
+      },
+      "hurt": {
+        "row": 3,
+        "frames": 2,
+        "fps": 10
+      },
+      "death": {
+        "row": 4,
+        "frames": 5,
+        "fps": 8
+      }
+    },
+    "status": "temporary"
+  },
+  "boar": {
+    "path": "assets/enemies/boar.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      43
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 4,
+        "fps": 5
+      },
+      "walk": {
+        "row": 1,
+        "frames": 8,
+        "fps": 10
+      },
+      "attack": {
+        "row": 2,
+        "frames": 5,
+        "fps": 12
+      },
+      "hurt": {
+        "row": 3,
+        "frames": 2,
+        "fps": 10
+      },
+      "death": {
+        "row": 4,
+        "frames": 5,
+        "fps": 8
+      }
+    },
+    "status": "temporary"
+  },
+  "guard": {
+    "path": "assets/enemies/guard.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      43
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 4,
+        "fps": 5
+      },
+      "walk": {
+        "row": 1,
+        "frames": 8,
+        "fps": 10
+      },
+      "attack": {
+        "row": 2,
+        "frames": 5,
+        "fps": 12
+      },
+      "hurt": {
+        "row": 3,
+        "frames": 2,
+        "fps": 10
+      },
+      "death": {
+        "row": 4,
+        "frames": 5,
+        "fps": 8
+      }
+    },
+    "status": "temporary"
+  },
+  "mimic": {
+    "path": "assets/enemies/mimic.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      43
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 4,
+        "fps": 5
+      },
+      "walk": {
+        "row": 1,
+        "frames": 8,
+        "fps": 10
+      },
+      "attack": {
+        "row": 2,
+        "frames": 5,
+        "fps": 12
+      },
+      "hurt": {
+        "row": 3,
+        "frames": 2,
+        "fps": 10
+      },
+      "death": {
+        "row": 4,
+        "frames": 5,
+        "fps": 8
+      }
+    },
+    "status": "temporary"
+  },
+  "boss": {
+    "path": "assets/bosses/guardian.png",
+    "frame": [
+      80,
+      80
+    ],
+    "anchor": [
+      40,
+      71
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 4,
+        "fps": 5
+      },
+      "walk": {
+        "row": 1,
+        "frames": 8,
+        "fps": 10
+      },
+      "attack": {
+        "row": 2,
+        "frames": 5,
+        "fps": 12
+      },
+      "hurt": {
+        "row": 3,
+        "frames": 2,
+        "fps": 10
+      },
+      "death": {
+        "row": 4,
+        "frames": 5,
+        "fps": 8
+      }
+    },
+    "status": "temporary"
+  },
+  "boss2": {
+    "path": "assets/bosses/guardian-awakened.png",
+    "frame": [
+      80,
+      80
+    ],
+    "anchor": [
+      40,
+      71
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 4,
+        "fps": 5
+      },
+      "walk": {
+        "row": 1,
+        "frames": 8,
+        "fps": 10
+      },
+      "attack": {
+        "row": 2,
+        "frames": 5,
+        "fps": 12
+      },
+      "hurt": {
+        "row": 3,
+        "frames": 2,
+        "fps": 10
+      },
+      "death": {
+        "row": 4,
+        "frames": 5,
+        "fps": 8
+      }
+    },
+    "status": "temporary"
+  },
+  "club": {
+    "path": "assets/weapons/club.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary",
+    "grip": [
+      6,
+      25
+    ],
+    "tip": [
+      28,
+      3
+    ]
+  },
+  "twins": {
+    "path": "assets/weapons/twins.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary",
+    "grip": [
+      6,
+      22
+    ],
+    "tip": [
+      28,
+      3
+    ]
+  },
+  "saber": {
+    "path": "assets/weapons/saber.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary",
+    "grip": [
+      6,
+      25
+    ],
+    "tip": [
+      28,
+      3
+    ]
+  },
+  "shrine": {
+    "path": "assets/props/shrine.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      41
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 4,
+        "fps": 7
+      }
+    },
+    "status": "temporary"
+  },
+  "barrel": {
+    "path": "assets/props/barrel.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      41
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "crate": {
+    "path": "assets/props/crate.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      41
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "pillar": {
+    "path": "assets/props/pillar.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      41
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "chest": {
+    "path": "assets/props/chest.png",
+    "frame": [
+      48,
+      48
+    ],
+    "anchor": [
+      24,
+      41
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      },
+      "opening": {
+        "row": 1,
+        "frames": 4,
+        "fps": 8
+      },
+      "open": {
+        "row": 2,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "coin": {
+    "path": "assets/items/coin.png",
+    "frame": [
+      24,
+      24
+    ],
+    "anchor": [
+      12,
+      20
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 8,
+        "fps": 9
+      }
+    },
+    "status": "temporary"
+  },
+  "firstCoin": {
+    "path": "assets/items/first-coin.png",
+    "frame": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      48
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 1,
+        "fps": 1
+      }
+    },
+    "status": "temporary"
+  },
+  "slash": {
+    "path": "assets/effects/slash.png",
+    "frame": [
+      44,
+      32
+    ],
+    "anchor": [
+      22,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 5,
+        "fps": 17
+      }
+    },
+    "status": "temporary"
+  },
+  "spark": {
+    "path": "assets/effects/spark.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 5,
+        "fps": 17
+      }
+    },
+    "status": "temporary"
+  },
+  "dust": {
+    "path": "assets/effects/dust.png",
+    "frame": [
+      32,
+      32
+    ],
+    "anchor": [
+      16,
+      16
+    ],
+    "animations": {
+      "idle": {
+        "row": 0,
+        "frames": 5,
+        "fps": 17
+      }
+    },
+    "status": "temporary"
+  }
+}
