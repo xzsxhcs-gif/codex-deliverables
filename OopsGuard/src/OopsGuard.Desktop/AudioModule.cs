@@ -17,10 +17,12 @@ internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardH
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private DispatcherTimer? settleTimer;
     private TimeSpan? scheduled;
+    private string? snapshotWarning;
     private Guid activation;
     private string? trackedHeadset;
     private bool stopped, refreshQueued;
     private int generation;
+    private int pendingOffline;
     private DateTimeOffset? firstOffline;
     private readonly List<AudioChange> diagnostics = [];
     public AudioSnapshot? Latest { get; private set; }
@@ -34,8 +36,11 @@ internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardH
     {
         var version = Volatile.Read(ref generation);
         if (ui.HasShutdownStarted) return;
+        bool targetOffline = change.WentOffline && change.Id == Volatile.Read(ref trackedHeadset);
+        if (targetOffline) Interlocked.Increment(ref pendingOffline);
         ui.BeginInvoke(() =>
         {
+            if (targetOffline) Interlocked.Decrement(ref pendingOffline);
             if (version != generation || stopped || !settings().AudioEnabled) return;
             if (change.WentOffline && change.Id == settings().Headset) firstOffline ??= change.At;
             if (change.Kind is not ("property" or "volume") && diagnostics.Count < 64) diagnostics.Add(change);
@@ -66,12 +71,18 @@ internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardH
             policy?.Reset();
             reconnect = new();
             cycle = new();
-            trackedHeadset = config.Headset;
+            Volatile.Write(ref trackedHeadset, config.Headset);
             activation = config.HeadsetActivation;
         }
         if (config.AudioEnabled)
         {
             Devices.Listen(true);
+            snapshotWarning = null;
+            if (!capture)
+            {
+                try { new HeadsetRecovery(Devices, SnapshotFile).ReadVerified(config); }
+                catch { snapshotWarning = "耳机恢复缺少有效快照"; }
+            }
             Refresh(null, capture);
             if (config.HeadsetActivation == Guid.Empty)
                 host.Event(Name, Health.Warning, "旧版配置无耳机快照；耳机在线时点击“启用所选防护”采集。");
@@ -102,7 +113,9 @@ internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardH
         if (action.Pause) _ = host.DispatchAsync(Name, () => AudioDevices.PauseAsync(edge ?? observed, host));
         Schedule(action.CheckAt);
         if (action.Restore) ApplySnapshot(config, capture: false);
-        foreach (var signal in diagnostics)
+        if (snapshotWarning != null && host.States.TryGetValue(Name, out var current))
+            host.Status(Name, Health.Warning, current.Detail + "；" + snapshotWarning);
+        foreach (var signal in diagnostics.DistinctBy(signal => (signal.Kind, signal.Id)))
         {
             var id = signal.Id ?? "";
             var key = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(id)))[..10];
@@ -127,11 +140,20 @@ internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardH
             if (capture) recovery.Capture(config, DateTimeOffset.Now);
             else recovery.Restore(config);
             var value = SnapshotFile.Read();
+            snapshotWarning = null;
             host.Event(Name, Health.Ok, $"耳机快照{operation}成功：{value.Scalar:P1}，静音 {value.Muted}，采集于 {value.CapturedAt:O}");
         }
         catch (Exception error)
         {
-            host.Event(Name, Health.Warning, $"耳机快照{operation}未完成：{error.Message}。扬声器保护策略独立运行。");
+            var reason = error switch
+            {
+                HeadsetIdentityException identity => identity.Message,
+                InvalidDataException or InvalidOperationException when !capture => "快照或目标安全校验拒绝恢复",
+                System.Runtime.InteropServices.COMException => "端点或设备属性读取失败",
+                _ => capture ? "快照读取或保存失败" : "快照读取或恢复写回失败"
+            };
+            snapshotWarning = $"耳机快照{operation}未完成：{reason}";
+            host.Event(Name, Health.Warning, snapshotWarning + "。扬声器保护策略独立运行。");
         }
     }
 
@@ -152,7 +174,7 @@ internal sealed class AudioModule(Dispatcher ui, Func<Settings> settings, GuardH
         CancelTimer();
         if (stopped || !settings().AudioEnabled) return;
         // Let already delivered device events take priority over the timer.
-        if (!refreshQueued) host.Dispatch(Name, () => Refresh(null));
+        if (!refreshQueued && Volatile.Read(ref pendingOffline) == 0) host.Dispatch(Name, () => Refresh(null));
     }
     private void CancelTimer()
     {

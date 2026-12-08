@@ -1,0 +1,5 @@
+PASS native restore/build argv preserves literal -m:1 and all five dotnet invocations
+PASS verification stops on native restore exit 47
+PASS verification stops on native build exit 47
+PASS verification stops on native run exit 47
+PASS verification stops on native publish exit 47

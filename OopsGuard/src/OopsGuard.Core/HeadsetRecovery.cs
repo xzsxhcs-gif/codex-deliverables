@@ -70,7 +70,7 @@ public sealed class HeadsetRecovery(IHeadsetLevels levels, JsonFile<HeadsetSnaps
             CapturedAt = now, Scalar = level.Scalar, Muted = level.Muted });
     }
 
-    public void Restore(Settings config)
+    public HeadsetSnapshot ReadVerified(Settings config)
     {
         ValidateTarget(config);
         var snapshot = file.Read();
@@ -78,6 +78,12 @@ public sealed class HeadsetRecovery(IHeadsetLevels levels, JsonFile<HeadsetSnaps
             snapshot.CapturedAt == default)
             throw new InvalidDataException("快照不属于当前端点或本次启用");
         ValidateLevel(snapshot.Scalar);
+        return snapshot;
+    }
+
+    public void Restore(Settings config)
+    {
+        var snapshot = ReadVerified(config);
         levels.RestoreHeadset(config.Headset, new(snapshot.Scalar, snapshot.Muted));
     }
 

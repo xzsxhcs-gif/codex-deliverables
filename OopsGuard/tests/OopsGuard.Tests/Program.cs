@@ -79,7 +79,7 @@ internal static partial class Program
             ("Atomic storage ignores abandoned temp file", f =>
             { f.Inspect(); File.WriteAllText(f.JournalPath+".tmp","{"); Equal(2,f.Journal.Read().Count); }),
         ];
-        cases = [.. cases, .. SnapshotCases()];
+        cases = [.. cases, .. SnapshotCases(), .. IdentityCases()];
         int failures = 0;
         foreach (var test in cases)
         {

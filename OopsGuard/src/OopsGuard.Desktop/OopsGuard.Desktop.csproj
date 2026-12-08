@@ -14,6 +14,7 @@
   <ItemGroup>
     <ProjectReference Include="../OopsGuard.Core/OopsGuard.Core.csproj"/>
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1"/>
+    <Content Include="../../README.md;../../HANDOFF.md;../../BUILD.md;../../TEST_PLAN.md;../../TEST_REPORT.md;../../CHANGELOG.md" Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest"/>
     <Content Include="../../LICENSE;../../THIRD_PARTY_NOTICES.md;../../licenses/*" CopyToOutputDirectory="PreserveNewest" Link="licenses/%(Filename)%(Extension)"/>
   </ItemGroup>
   <Target Name="CopyRuntimeLicenses" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">

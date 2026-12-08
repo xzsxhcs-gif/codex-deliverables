@@ -1,39 +1,21 @@
-# 测试报告 · 0.1.0-dev.2
+# OopsGuard 0.1.0-dev.3 自动化与验收状态
 
-云端 Linux x64，.NET SDK 10.0.404、PowerShell 7.6.9。开发候选交叉编译 Release 0 警告 / 0 错误。最终干净提交构建的时间、提交及产物校验见交付目录的 BUILD-RECEIPT.json、SHA256SUMS.txt 和 FINAL-REPORT.md。
+基准提交为 aeeafbb0d646514bd394e85787e4deb06719a8ee。变更与旧版差异见 CHANGELOG.md。构建目标为 Windows x64 自包含 Release。开发验证环境为 Debian 13 x64、.NET SDK 10.0.404。对应源码提交由发布 DLL 的 ProductVersion 和独立构建凭据标明。
 
-| 测试 | 实际结果 | 范围 |
-| --- | --- | --- |
-| 核心策略与持久化 | 45/45 PASS（原 29 项断言保留，新增 16 项） | 模拟蓝牙端点与流量；使用真实临时 JSON 文件。 |
-| PowerShell 原生参数/非零退出 | 5/5 PASS | 7.6.9 Linux 原生进程记录 argv。成功路径检查 restore/build 的 -m:1；分别在还原、编译、测试、发布注入退出码 47，确认终止。 |
-| 桌面程序集 GSMTC 引用 | 1/1 PASS | 读取已编译元数据，确认有 TryPauseAsync，且无 TryPlayAsync 或 TryTogglePlayPauseAsync。 |
-| 真实 dotnet 链路 | PASS | Linux 同版本 PowerShell 实际执行还原、编译、运行测试及自包含发布；WPF 仅在 Windows 可执行。 |
-| Windows dev.2 | 未执行 | 启动、驱动音量步进、耳机身份判定、稳定时间、瞬态原因和声学漏音均待本地实机。 |
+| 项目 | 本轮实测 |
+| --- | --- |
+| 锁定还原及 Release | 通过，0 警告、0 错误 |
+| 策略、持久化及分类 | 61/61，原 45 项全部执行；新增 16 项。逐项输出见 test-results/dev3-core.txt |
+| TrafficGuard | 原套件中的收发计量、会话切换、阈值、跨日、离线间隔及去重均通过 |
+| Verify-Windows.ps1 | Linux 使用 -SkipUiSmoke，通过还原、构建、测试和 win-x64 自包含发布 |
+| Test-VerifyArguments.ps1 | 独立 PowerShell 7.6.9，正常链路及四个失败出口均通过。早先使用 dotnet-tool 版 pwsh 时子进程误启 dotnet；换用原生 PowerShell 后在相同脚本上重跑成功 |
+| 编译后媒体 API | 确认 TryPauseAsync 存在，无 TryPlayAsync 或 TryTogglePlayPauseAsync 引用 |
+| Windows CI、完整 Windows 脚本、WPF 冒烟 | 本报告没有这三项的 Windows 执行证据。宿主分支只在 OopsGuard 子目录维护项目工作流 |
+| Windows 真机 | 未执行。请按 HANDOFF.md 从完整性与旧版交接开始，逐项记录证据 |
 
-[45 项测试名称与结果](test-results/dev2-core.txt) · [6 项接口回归](test-results/dev2-integration.txt)。云端本轮无失败用例。dev.1 实机曾成功暂停本机播放器及 Edge，Realtek 仍静音，默认输出能回切；当时 29.9% → 8% → 重连 40.2% 是本轮回归基线。dev.1 手工等价构建与 WPF 冒烟已通过，原脚本在 Windows 出现 MSB1008。下面保留上一版云端报告的原始状态。
+## 验证边界和已知风险
 
----
-
-# 测试报告 · 0.1.0-dev.1
-
-2026-12-04。云端 Linux x64，.NET SDK 10.0.404，目标 Windows x64，.NET / Windows Desktop runtime 10.0.15。本次没有连接本地 Windows 硬件。
-
-| 范围 | 已实现 | 已编译 | 已自动化测试 | 待实机验证 |
-| --- | --- | --- | --- | --- |
-| AudioGuard | 端点枚举、多端点预静音、回调重置、暂停、可选回切、确认恢复 | Release 通过 | 15 项音频与路由策略用例通过，另有通用存储与故障用例 | 两款耳机、多个输出、独占、真实外放窗口、媒体和驱动表现 |
-| TrafficGuard | SSID / WLAN GUID 匹配，单接口差分，会话/日/月、告警、确认、系统应用明细 | Release 通过 | 11 项流量用例通过 | VPN、多网络切换、计数对照、WinRT 应用归因权限和覆盖率 |
-| 外壳与通用框架 | 中文五页、三主题、托盘、自启动、独立启停、本机日志 | WPF/XAML 与两个项目引用通过编译 | 3 项异常隔离与存储用例通过；Windows UI 冒烟脚本已编写、未运行 | Windows 窗口实际呈现、托盘、登录、挂起与权限 |
-| 自包含包 | win-x64 目录发布 | 生成 OopsGuard.exe 和运行时 DLL | ZIP CRC 全部通过，启动器 PE 架构 AMD64，核心依赖和运行时许可存在 | 在未装 SDK/运行时的目标机启动 |
-| GitHub Actions | 已写入项目子目录，含还原、构建、模拟、UI 冒烟、产物上传 | 配置已随源交付 | 宿主仓库没有激活此项目工作流；无 Windows CI 通过记录 | 独立迁移并激活后记录工作流链接与结果 |
-
-## 实际执行记录
-
-- `dotnet restore OopsGuard.slnx --locked-mode -m:1` 成功。
-- `dotnet build OopsGuard.slnx -c Release --no-restore -m:1` 成功，0 warnings / 0 errors。
-- `dotnet run --project tests/OopsGuard.Tests -c Release --no-build` 实际输出 **29/29 passed**。逐项输出见 [Core 模拟结果](test-results/core-simulation.txt)。
-- `dotnet publish src/OopsGuard.Desktop -c Release -r win-x64 --self-contained true` 成功。交付压缩包 80,287,453 字节，485 个文件，SHA-256 为 `cb6fe5a852729b038537e916c8bbb13d895861a5587249fb9a03350435648401`。
-- 自包含包中的 OopsGuard.dll SHA-256 为 `ca0e26d733dac95ccca69fc7af8554d9945d22b5a118991f6a8afe7caee0c0dc`。
-
-## 本地调查与产品验收
-
-本地 Agent 已报告 Win11 26H2 Build 26300.9974、Core Audio 枚举与默认端点读取、网卡计数以及 ETW Provider 可用。上述结果来自环境调查。OopsGuard 在目标系统的运行记录、可闻漏音时间、应用归因成功率和 VPN 计量误差均待提供。TEST_PLAN.md 中 W1 至 F1 待本地执行；当前没有稳定版本。
+- 新增用例使用报告中的总线形态和形态码，走产品身份校验、真实 JSON 存取和重连状态机。NAudio 属性读取、PnP 父链、驱动和声学输出需真机检验。
+- 属性缺失、类型异常、虚拟设备或新端点 ID 可导致拒绝恢复。未知设备不要按显示名称配对。快速断开如没有实际离线观测，不授权写回。
+- 3 秒稳定期后重新打开指定端点。硬件仍可在驱动操作中断开；单次写回可能部分生效。无成功读回不主动解除静音，同周期不重试。
+- 真实耳机快照、断电与重连、Realtek 独立保护、媒体暂停、睡眠/系统重启、热点/VPN、资源占用及长期稳定性均待验收。dev.2 的 152.4 MiB / 15 秒基线不作为本版结果。

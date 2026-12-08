@@ -1,36 +1,18 @@
-# OopsGuard 0.1.0-dev.2 本地验收交接
+# OopsGuard dev.3 本地 Codex 实机验收任务书
 
-本轮是针对 dev.1 实机缺陷的开发预览。仓库 xzsxhcs-gif/codex-deliverables，项目位于 OopsGuard/。云端修复源在 oopsguard/dev；交付附件与构建凭据在 oopsguard/delivery/dev.2 分支的 OopsGuard/releases/0.1.0-dev.2/。从交付的 BUILD-RECEIPT.json 取完整 commit。保留原 oopsguard/local-test 和原运行目录。
+按顺序执行，每步记录时间、前后状态及通过、失败或未执行。测试使用普通用户、独立程序目录和同一用户的数据目录。先和用户确认所有涉及音频设置、可能外放、终止守护、设备电源、睡眠、系统重启和网络切换的步骤及停止条件。用户拒绝时记录未执行。保护账本损坏、Realtek 意外取消静音、写错目标或快照身份不符时，立即停止有声和断连测试，暂停测试媒体，保留现场记录。
 
-## 先核对，再启动
-
-1. 将两个 ZIP、BUILD-RECEIPT.json、SHA256SUMS.txt 下载至新的目录。用 Get-FileHash -Algorithm SHA256 对比两个 ZIP。完整解压 Windows ZIP 到新目录，对照第三行校验 OopsGuard.dll；核对 DLL 的 ProductVersion 精确等于 0.1.0-dev.2+构建提交全长 SHA。
-2. 从固定提交新建本地分支。在含 OopsGuard.slnx 的目录运行 ./scripts/Verify-Windows.ps1（Windows 此轮不传 SkipUiSmoke），再运行 ./scripts/Test-VerifyArguments.ps1。将测试数量、退出码、WPF 冒烟记录写入你的报告。目标机 SDK 10.0.404、PowerShell 7.6.9。
-3. 测试程序互斥且共用当前用户的设置。先从托盘正常退出 dev.1，保留其静音保护，备份 %LOCALAPPDATA%\OopsGuard，然后运行新目录的 OopsGuard.exe。若沿用旧配置，耳机在线时点击“启用所选防护”建立新快照。不要覆盖原运行目录或先删除恢复账本。
-
-```powershell
-$receipt = Get-Content .\BUILD-RECEIPT.json -Raw | ConvertFrom-Json
-Get-FileHash .\OopsGuard-0.1.0-dev.2-win-x64.zip, .\OopsGuard-0.1.0-dev.2-source.zip
-Expand-Archive .\OopsGuard-0.1.0-dev.2-win-x64.zip -DestinationPath .\dev2-test
-Get-FileHash .\dev2-test\OopsGuard.dll
-if ([Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path .\dev2-test\OopsGuard.dll).Path).ProductVersion -cne "0.1.0-dev.2+$($receipt.commit)") { throw 'DLL version mismatch' }
-git clone --filter=blob:none --sparse -b oopsguard/dev https://github.com/xzsxhcs-gif/codex-deliverables.git OopsGuard-dev2-src
-Set-Location OopsGuard-dev2-src
-git sparse-checkout set OopsGuard
-git switch -c oopsguard/local-accept-dev2 $receipt.commit
-Set-Location OopsGuard
-./scripts/Verify-Windows.ps1
-./scripts/Test-VerifyArguments.ps1
-```
-
-## 验收顺序
-
-- 1MORE S20PRO 在线，音量设 25%–30%。选该耳机与 Realtek，启用后在日志核对快照标量、静音位、时间，并先检查 Realtek 已静音。将耳机降至 8%，快照应仍是启用值。
-- 播放低音量测试媒体，真实关闭耳机后再开机。记录离线与连接时间、3 秒稳定窗口、实际写回次数、Windows 读回音量、Realtek 静音和媒体暂停状态。记录是否再次出现约 2 秒瞬断。复测至少两次完整循环；观察同一循环是否只写一次。
-- 如有失败先看“耳机快照采集/恢复未完成”的原因。未确认物理蓝牙耳机类型、端点变化、文件损坏或无法读回时应跳过；绝不以扬声器/虚拟设备替代目标。确认手动解除保护与原行为一致。
-- 比对 Edge 和本机播放器的断连、暂停批次发起、来源、API 回执及总耗时，列出成功/拒绝/异常数。重启程序时耳机已在线应不写音量；关机重启、登录托盘和睡眠唤醒另列真实结果。
-- 后续 Lenovo EH150P、自然耗尽电量、独占模式、外部录音测漏；TrafficGuard 本轮仅运行原流量回归，热点、VPN 切换和睡眠实测留后续阶段。报告中区分主观未听到与声学测量结果。
-
-## 旧包溯源
-
-dev.1 主 DLL 的 aecffd8cc76af7e18e7b82825f4454a566a06a87 是原云端临时项目仓库的提交。固定 GitHub 测试源码 d063ad8df1599565939ed36007d6d948baf28045 的 OopsGuard 子树为 99b76a8846aa31f02a32d00c66c05d40680f51d8，与临时仓库后继提交 9f89a5a 的根树完全相同；aecffd8 的树是 9c9b9633d252ff7d1e2cbb7a008fb4661f4b2bc9。两者存在源代码差异。先前运行包仅凭旧标记无法证明构建时工作区内容；不能把旧包强行归属 d063ad8。本次只以新构建凭据为准。
+1. 对照交付的 SHA-256，用 Get-FileHash 校验 ZIP，在新目录完整解压。核对 OopsGuard.dll 的 ProductVersion 为 0.1.0-dev.3+交付提交全长哈希。保留 dev.2 的程序目录。
+2. 暂停媒体并确认无后台播放。核实 dev.2 是否运行、Realtek 当前静音及原恢复记录。选择托盘的“退出（保留端点静音）”，确认 OopsGuard 进程数为零，期间保持静音。正常退出后将 %LOCALAPPDATA%\OopsGuard 完整备份到私有目录。
+3. 启动前只读核对 mute-recovery.json 中的端点和 WasMuted 与备份一致。报告中的基线为一条 Realtek 记录，原静音为否。以当前机器状态为准。记录不一致时先排查。
+4. 从新目录启动 dev.3，核对进程路径、版本、唯一实例、中文 UI 以及既有保护记录；确认原记录未被覆盖。Windows 构建、Native argv、WPF 冒烟可在独立干净源码目录按 BUILD.md 复跑。
+5. 在耳机已在线的条件下，核对 1MORE 的传输显示为蓝牙，Core Audio 的 Render、Active、FormFactor 3 与分类一致。记录控制器总线类别即可。
+6. 记录耳机当前标量、静音位及已有设置。经同意选择原目标和原保护扬声器，在线点击“启用所选防护”。验证 headset-snapshot.json 的 Activation 与设置一致、EndpointId 与选中端点一致、时间为本次启用、Scalar 和 Muted 与启用前读数一致。缺失时记录顶部警告并停止后续恢复测试。
+7. 用独立的只读 Core Audio 查询确认 Realtek 仍静音，主音量未被写成耳机音量，原恢复记录完好。
+8. 经同意在无媒体播放时模拟进程异常退出并重启。核对 Realtek 在退出和重启后均保持静音、两个 JSON 记录保留以及在线启动没有触发耳机恢复。
+9. **单独取得用户明确同意**后再进行真实断开与耳机关机。先约定安全音量、播放器及停止方式。需要制造可观察的音量差异时，仅调整目标耳机。分别记录快照值、临时值和驱动回连值。电脑重启另行授权。
+10. 断连期间记录首次实际离线时间、暂停请求和播放器实际状态，以及 Realtek 静音和音量。没有测试声学泄漏时单列“未测”，不能凭静音位推断无声。
+11. 真正重连后记录首次在线、稳定窗口、恢复事件、端点独立读回。至少稳定 3 秒后单个周期只恢复一次，标量误差不超过 0.01，静音位完全一致；媒体保持暂停，Realtek 未改写。经同意分别覆盖原静音与原未静音。
+12. 经同意测试快速重连、重复通知、睡眠唤醒和系统重启。实际离线未被采样的快速瞬断应跳过写回。出现新端点 ID 时不得自动匹配名称或写回。记录每次有效周期的写回数。
+13. 经同意按 TEST_PLAN.md 的 T1–T5 核对真实热点、VPN、流量累计与提醒。记录物理接口收发差值，报告脱敏；无授权不切换网络。
+14. 与 dev.2 的 15 秒基线在同等条件下比较 CPU 时间增量、工作集、句柄、线程、日志增量；记录长时观测时长和趋势。完成后核对最终保护状态，解除保护须另获确认。提交脱敏记录，保留原始数据在本机。

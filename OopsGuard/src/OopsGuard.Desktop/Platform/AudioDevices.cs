@@ -38,8 +38,8 @@ internal sealed class AudioDevices(Action<AudioChange> notify) : IMMNotification
             {
                 var id = device.ID;
                 string name;
-                try { name = device.FriendlyName; } catch (COMException) { name = id; }
-                result.Add(new(id, name, device.State == DeviceState.Active, DescribeTransport(device)));
+                try { name = device.FriendlyName; } catch (COMException) { name = "未命名端点"; }
+                result.Add(new(id, name, device.State == DeviceState.Active, DescribeTransport(device) == TransportEvidence.Bluetooth ? "蓝牙" : "输出端点"));
             }
         }
         string? defaultId = null;
@@ -52,30 +52,31 @@ internal sealed class AudioDevices(Action<AudioChange> notify) : IMMNotification
     }
 
     // Match PnP bus ancestry, never localized names such as "headphones".
-    private static string DescribeTransport(MMDevice device)
+    private static object? Property(MMDevice device, PropertyKey key) =>
+        device.Properties.Contains(key) ? device.Properties[key].Value : null;
+
+    private static TransportEvidence DescribeTransport(MMDevice device)
     {
         try
         {
-            foreach (var key in new[] { PropertyKeys.PKEY_Device_ControllerDeviceId, PropertyKeys.PKEY_Device_InstanceId })
-            {
-                if (!device.Properties.Contains(key) || device.Properties[key].Value is not string instance) continue;
-                if (IsBluetooth(instance)) return "蓝牙";
-                if (CM_Locate_DevNodeW(out uint node, instance, 0) != 0) continue;
-                for (int depth = 0; depth < 12 && CM_Get_Parent(out uint parent, node, 0) == 0; depth++)
-                {
-                    node = parent;
-                    var name = new StringBuilder(512);
-                    if (CM_Get_Device_IDW(node, name, name.Capacity, 0) == 0 && IsBluetooth(name.ToString()))
-                        return "蓝牙";
-                }
-            }
+            var controller = Property(device, PropertyKeys.PKEY_Device_ControllerDeviceId);
+            var instance = Property(device, PropertyKeys.PKEY_Device_InstanceId);
+            return HeadsetIdentity.Classify(controller, instance, Ancestors);
         }
-        catch (Exception) { /* Optional metadata, endpoint ID remains usable. */ }
-        return "输出端点";
+        catch (Exception) { return TransportEvidence.Unreadable; }
     }
 
-    private static bool IsBluetooth(string id) => id.StartsWith("BTH", StringComparison.OrdinalIgnoreCase)
-        || id.StartsWith("BLUETOOTH", StringComparison.OrdinalIgnoreCase);
+    private static IEnumerable<string> Ancestors(string instance)
+    {
+        if (CM_Locate_DevNodeW(out uint node, instance, 0) != 0) yield break;
+        for (int depth = 0; depth < 12 && CM_Get_Parent(out uint parent, node, 0) == 0; depth++)
+        {
+            node = parent;
+            var name = new StringBuilder(512);
+            if (CM_Get_Device_IDW(node, name, name.Capacity, 0) != 0) yield break;
+            yield return name.ToString();
+        }
+    }
     [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
     private static extern uint CM_Locate_DevNodeW(out uint node, string id, uint flags);
     [DllImport("cfgmgr32.dll", ExactSpelling = true)]
@@ -112,13 +113,8 @@ internal sealed class AudioDevices(Action<AudioChange> notify) : IMMNotification
         var d = devices.GetDevice(id);
         try
         {
-            var key = PropertyKeys.PKEY_AudioEndpoint_FormFactor;
-            // Windows EndpointFormFactor: Headphones=3, Headset=5. Refuse
-            // virtual, speaker and indeterminate endpoints even if selected.
-            if (d.ID != id || d.DataFlow != DataFlow.Render || d.State != DeviceState.Active ||
-                DescribeTransport(d) != "蓝牙" || !d.Properties.Contains(key) ||
-                Convert.ToInt32(d.Properties[key].Value) is not (3 or 5))
-                throw new InvalidOperationException("端点未就绪或无法确认其为物理蓝牙耳机");
+            HeadsetIdentity.Require(id, d.ID, d.DataFlow == DataFlow.Render, d.State == DeviceState.Active,
+                DescribeTransport(d), Property(d, PropertyKeys.PKEY_AudioEndpoint_FormFactor));
             return d;
         }
         catch { d.Dispose(); throw; }
